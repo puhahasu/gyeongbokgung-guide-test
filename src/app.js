@@ -11,7 +11,7 @@ import { withZones } from './zones.js';
 import { REGION_DEFAULTS, buildRegions } from './regions.js';
 import { createStorySheet } from './story-sheet.js';
 import { languageCopy, locationCopy } from './copy.js';
-import { WALK } from './walk.js';
+import { SCENES, START, pointAlong } from './walk.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -137,42 +137,72 @@ function stepInto(id) {
 
 // ---- the virtual visit: ?walk=1 -------------------------------------------------
 
-// Straight to a stop, from the start screen or anywhere else; its guide opens in the same moment.
-function walkTo({ point }) {
+let walkTimer = null;
+
+function clearScene() {
+  clearInterval(walkTimer);
   if (activeGuide) closeGuide();
   selectedBuilding = null;
   view.select(null);
+}
+
+function playScene(scene) {
+  const { path, seconds = 0, arrive = false, opened = [], guide, reading = false } = scene;
+  const place = (share) => {
+    state.sim.point = pointAlong(path, share);
+    refresh();
+  };
+  clearScene();
+  state.visits = opened.map((id) => ({ id: makeId(), kind: 'open', mode: state.mode, placement: structuredClone(state.placement), buildingId: id, placeId: id }));
+  state.sim.point = path[0];
   if (locationEntry) leaveLocationEntry();
-  state.sim.point = point;
-  dwell = createDwell(0); // no wait, for this arrival only
+  dwell = createDwell(arrive ? 0 : AREA_DEFAULTS.dwellMs);
   refresh();
-  view.goHome(point, guideSheet.inset()); // even if the map was moved by hand
+  if (guide) showGuide(guide);
+  view.goHome(path[0], guideSheet.inset()); // even if the map was moved by hand
+  if (reading) showGuide(guide, { expanded: true, compactGuide: true });
+  if (path.length > 1 && !seconds) place(1);
+  else if (seconds) {
+    const began = performance.now();
+    walkTimer = setInterval(() => {
+      const share = (performance.now() - began) / 1000 / seconds;
+      if (share >= 1) clearInterval(walkTimer);
+      place(share);
+    }, 100);
+  }
+  markScene(scene);
 }
 
 function walkRestart() {
-  if (activeGuide) closeGuide();
-  selectedBuilding = null;
-  view.select(null);
+  clearScene();
   state.visits = [];
-  state.sim.point = WALK.start;
+  state.sim.point = START;
   enterMap();
   refresh();
+  markScene(null);
+}
+
+function markScene(scene) {
+  $('#walk-title').textContent = scene?.title ?? '숫자를 누르면 그 장면으로 가요';
+  [...$('#walk-scenes').children].forEach((button, i) => button.setAttribute('aria-pressed', String(!!scene && SCENES[i] === scene)));
 }
 
 function renderWalk() {
   if (!walking) return;
   $('#walk-bar').hidden = false;
-  const button = (text, go) => {
+  const button = (text, label, go) => {
     const el = document.createElement('button');
     el.type = 'button';
     el.textContent = text;
+    el.setAttribute('aria-label', label);
     el.addEventListener('click', go);
     return el;
   };
-  $('#walk-stops').replaceChildren(
-    ...WALK.stops.map((stop) => button(state.buildings.find((b) => b.id === stop.building).name, () => walkTo(stop))),
-    button('처음', walkRestart),
+  $('#walk-scenes').replaceChildren(
+    ...SCENES.map((scene, i) => button(i + 1, `${i + 1}. ${scene.title}`, () => playScene(scene))),
+    button('처음', '처음 화면', walkRestart),
   );
+  markScene(null);
 }
 
 // ---- placement: where the layout sits on the ground ---------------------------
@@ -530,7 +560,7 @@ function showLocationEntry(stage) {
   if (!stage) return;
   const [title, message, action] = locationCopy[language][stage];
   $('#location-entry-title').textContent = title;
-  $('#location-entry-message').textContent = walking ? '지금은 가상 체험이에요. 위쪽 버튼을 누르면 그 건물 앞으로 바로 가요.' : message;
+  $('#location-entry-message').textContent = walking ? '지금은 가상 체험이에요. 위쪽 숫자를 누르면 관람 장면이 바로 나와요.' : message;
   $('#location-entry-intro').hidden = stage !== 'intro';
   $('#location-entry-map-only').hidden = stage !== 'failed' && stage !== 'denied'; // a way on without location
   $('#location-entry-action').hidden = !action;
@@ -1090,7 +1120,7 @@ async function start() {
   loadStoredVisits();
   const saved = loadSetting(placementKey(), null);
   setPlacement(!walking && validPlacement(saved) ? saved : realPlacement());
-  if (walking) state.sim.point = WALK.start;
+  if (walking) state.sim.point = START;
   updateLanguage(); // again, now that the guides and the palace story have loaded
   renderWalk();
   enterMap();
