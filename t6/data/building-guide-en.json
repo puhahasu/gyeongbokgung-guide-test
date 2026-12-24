@@ -1,0 +1,88 @@
+{
+ "geunjeongjeon": {
+  "name": "Geunjeongjeon",
+  "summary": "The main throne hall of Gyeongbokgung, where kings were enthroned and major state ceremonies took place. Its name reminds the king to govern with diligence.",
+  "short": "The main throne hall, where kings were enthroned and major state ceremonies took place.",
+  "look": {
+   "title": "Find the small stone markers",
+   "text": "Each one is carved with a court rank. At major ceremonies, officials paid their respects to the king in this courtyard."
+  },
+  "paragraphs": [
+   "The name Geunjeongjeon reminds the king to govern with diligence.",
+   "In 1418, King Sejong took the throne here and received the congratulations of his officials. That hall burned down during the Japanese invasions of the 1590s. The one you see now was rebuilt more than 270 years later, in 1867, under King Gojong. That same year, Gojong sat in the new hall as his own officials congratulated him.",
+   "Small stone markers (pumgyeseok) line both sides of the central path, each carved with a court rank. For major ceremonies, officials got ready outside Geunjeongmun Gate, then entered this courtyard to pay their respects to the king.",
+   "Take a look at the railings around the wide stone terrace, too. Zodiac animals such as the rat, rabbit, horse and monkey sit on top of the posts. They were placed to match the compass directions and guard the hall."
+  ]
+ },
+ "gwanghwamun": {
+  "name": "Gwanghwamun",
+  "summary": "The main gate of Gyeongbokgung, the principal palace of the Joseon dynasty. Moved elsewhere during Japanese colonial rule, it returned to its original spot in 2010.",
+  "short": "The main gate of the palace. It returned to its original spot in 2010.",
+  "look": {
+   "title": "Find the three arched passages",
+   "text": "The king used the middle one, and his officials the ones on either side."
+  },
+  "paragraphs": [
+   "Three arched passages run side by side through the base. The king used the middle one, and his officials the ones on either side. When Chinese envoys arrived, they were welcomed in front of the gate with a richly decorated stage and performances.",
+   "The gate burned down during the Japanese invasions of the 1590s and was rebuilt under King Gojong. When the Japanese colonial government put up its headquarters here, the gate was moved to the east side of the palace, and its wooden upper part was destroyed in the Korean War. A concrete version went up in 1968, but out of line with the original site. Only in 2010 did it return to its proper place, with a wooden pavilion once again.",
+   "Notice the wide stone terrace (woldae) stretching out in front. It disappeared when tram tracks were laid and was restored in 2023. Beside the central steps sit old animal carvings that had been scattered and have now come back."
+  ]
+ },
+ "gyeonghoeru": {
+  "name": "Gyeonghoeru",
+  "summary": "A pavilion on a pond where the king entertained foreign envoys and held banquets with his officials. Its name speaks of a king and his officials meeting in virtue.",
+  "short": "A pavilion on a pond where the king entertained foreign envoys and held banquets.",
+  "look": {
+   "title": "Look at the stone pillars",
+   "text": "There are 48 in all: square ones on the outside, round ones inside."
+  },
+  "paragraphs": [
+   "The name Gyeonghoeru speaks of a king and his officials meeting in virtue.",
+   "It began as a small pavilion. When that one started to lean, King Taejong had a much larger one built in 1412. Because the ground was damp, the builders shifted the site a little and dug a pond around it.",
+   "Look at the stone pillars holding it up. In the early Joseon period, the pillars here were carved with dragons. After the pavilion burned down in the Japanese invasions of the 1590s, only stone pillars were left, and in times of drought people held rites by this pond to pray for rain. When it was rebuilt in 1867 under King Gojong, the pillars were left plain, as you see them now.",
+   "There are 48 pillars in all: square ones on the outside, round ones inside. Three stone bridges lead to the pavilion, and the southernmost is wider because it carried the king's own path."
+  ]
+ },
+ "heungnyemun": {
+  "name": "Heungnyemun",
+  "summary": "The second gate of Gyeongbokgung, just past Gwanghwamun. It was rebuilt in 2001 on ground once taken over by the Japanese colonial government building.",
+  "short": "The second gate, just past Gwanghwamun. It was rebuilt in 2001.",
+  "look": {
+   "title": "Find the four mythical animals",
+   "text": "They sit along the stream by the small stone bridge beyond the gate. They were believed to keep out evil."
+  },
+  "paragraphs": [
+   "It was originally called Hongnyemun. When the palace was rebuilt under King Gojong, the first syllable was changed: \"Hong\" was written with a character from the personal name of China's Qianlong Emperor, and officials worried that a Chinese envoy might take offense.",
+   "In the 1910s the Japanese colonial authorities tore the gate down to hold a large exposition in the palace, then put up their government headquarters here. The huge building blocked the straight path from Gwanghwamun to Geunjeongjeon. Only after it was demolished in the 1990s did the gate return to its place.",
+   "Beyond the gate is a small stone bridge, Yeongjegyo. Four mythical animals sit along the edge of the stream beside it. They were believed to keep out evil that might follow the water in."
+  ]
+ },
+ "geunjeongmun": {
+  "name": "Geunjeongmun",
+  "summary": "The gate to Geunjeongjeon, the heart of Gyeongbokgung. Kings came out to this gate to receive their officials, and some were enthroned here.",
+  "short": "The gate to Geunjeongjeon, the main throne hall. Kings came out here to receive their officials.",
+  "look": {
+   "title": "Find the phoenixes on the steps",
+   "text": "They are carved on the sloping stone in the middle."
+  },
+  "paragraphs": [
+   "From King Sejong's time, on set days the king's seat was placed at this gate, facing south. Officials lined up in the courtyard in front and bowed to him four times. The stone bridge, Yeongjegyo, marked their places: senior officials stood between the bridge and the gate, and lower-ranking ones on the far side.",
+   "In 1452 the young King Danjong, who had just lost his father, King Munjong, took the throne at this gate. King Seongjong did so here too, in 1469. It was more than a way through: great moments of the kingdom took place here.",
+   "That gate burned down in the Japanese invasions of the 1590s. The one you see was rebuilt in 1867 under King Gojong. Look at the sloping stone in the middle of the steps: it is carved with phoenixes."
+  ]
+ },
+ "sajeongjeon": {
+  "name": "Sajeongjeon",
+  "summary": "The office where the king discussed state affairs with his officials. Its name says that a king should think deeply as he governs.",
+  "short": "The office where the king discussed state affairs with his officials.",
+  "look": {
+   "title": "See the halls on either side",
+   "text": "Manchunjeon and Cheonchujeon have rooms with heated floors, which Sajeongjeon lacks. They were probably used in cold weather."
+  },
+  "paragraphs": [
+   "The name was chosen by Jeong Do-jeon, who helped found the Joseon dynasty. Think, and you grasp how the world works; fail to think, and you lose it. It was advice to a king who had countless matters to decide each morning.",
+   "King Sejong set rules for a morning ceremony in which officials greeted the king, and had this building enlarged. Afterward they discussed urgent matters, or read and debated texts together. It was meant to be daily, but was often held only once every few days.",
+   "The present building dates from 1867, under King Gojong. Inside is one wide wooden floor with no partitions. The halls on either side, Manchunjeon and Cheonchujeon, have rooms with heated floors, which Sajeongjeon lacks, so they were probably used in cold weather."
+  ]
+ }
+}
