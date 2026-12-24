@@ -11,6 +11,7 @@ import { withZones } from './zones.js';
 import { REGION_DEFAULTS, buildRegions } from './regions.js';
 import { createStorySheet } from './story-sheet.js';
 import { languageCopy, locationCopy } from './copy.js';
+import { nextStop } from './next.js';
 import { SCENES, START, pointAlong } from './walk.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -57,6 +58,8 @@ let selectedBuilding = null;
 let activeGuide = null;
 let here = null; // the building the visitor is located at, by the latest judgment, whatever is on screen
 let guideFrom = null; // where the visitor was when the shown guide opened: walking on from there switches it
+let goal = null; // the next place the visitor chose to walk to: { id, minutes, way }, its way drawn on the map
+let doneAt = null; // the building where the visitor asked for just the map: its guide stays away until they walk on
 let returnToCompactGuide = false;
 let locationEntry = null;
 const storySheet = createStorySheet($('#palace-story'), {
@@ -111,6 +114,7 @@ function tapMap(point) {
   if (activeGuide) closeGuide();
   selectedBuilding = null;
   view.select(null);
+  setGoal(null);
   if (state.mode === 'sim' && !walking) state.sim.point = point;
   refresh();
   restStory();
@@ -120,6 +124,7 @@ function selectBuilding(id, point) {
   if (state.placing) return tapMap(point);
   if (locationEntry) showLocationEntry(null);
   if (storySheet.stage() === 'compact') storySheet.close();
+  if (goal && id !== goal.id) setGoal(null);
   if (openedKeys().has(id)) return showGuide(id);
   if (activeGuide) closeGuide();
   selectedBuilding = id;
@@ -141,6 +146,8 @@ let walkTimer = null;
 
 function clearScene() {
   clearInterval(walkTimer);
+  setGoal(null);
+  doneAt = null;
   if (activeGuide) closeGuide();
   selectedBuilding = null;
   view.select(null);
@@ -171,6 +178,13 @@ function playScene(scene) {
     }, 100);
   }
   markScene(scene);
+}
+
+// Straight to the end of the drawn way, where the guide opens at once.
+function arriveAtGoal() {
+  state.sim.point = goal.way.at(-1);
+  dwell = createDwell(0);
+  refresh();
 }
 
 function walkRestart() {
@@ -368,7 +382,9 @@ function renderMapSheet(obs) {
   const buildingSelected = Boolean(selectedBuilding && !state.placing);
   if (buildingSelected) {
     main = buildingName(selectedBuilding);
-    sub = copy().nearby;
+    const going = goal?.id === selectedBuilding;
+    sub = going ? copy().onTheWay.replace('{walk}', walkText(goal.minutes)) : copy().nearby;
+    if (walking && going) action = { label: copy().tryHere, run: arriveAtGoal };
     if (preview && state.mode === 'sim') action = { label: copy().tryHere, run: () => stepInto(selectedBuilding) };
   } else if (state.gps.denied && state.mode === 'gps') {
     main = copy().denied;
@@ -391,6 +407,7 @@ function closeBuildingPreview(event) {
   const building = selectedBuilding;
   selectedBuilding = null;
   view.select(null);
+  setGoal(null);
   renderMapSheet(observe());
   restStory();
   if (event.type === 'keydown' || event.detail === 0) {
@@ -409,6 +426,7 @@ function refresh() {
   const judged = obs && !state.placing && obs.fix.accuracy <= POOR_ACCURACY && !farFromLayout(obs);
   const { current, p, aimed } = judged ? locateBuilding(judgeBoth(obs, { preview: true })) : { current: null, p: 0, aimed: false };
   here = current;
+  if (current && current !== doneAt) doneAt = null;
   // A compact panel (story or guide) leaves the map in view, so the dwell keeps running under it.
   const watching = !document.hidden && !$('#map').inert && !document.querySelector('dialog[open]:not([data-stage="compact"])');
   const ready = dwell.update(watching ? current : null, Date.now(), aimed ? AREA_DEFAULTS.aimedSpeedup : 1);
@@ -425,13 +443,13 @@ function refresh() {
   if (ready && !opened.has(ready)) openBuilding(ready, obs, p, aimed);
   // Near a building already opened, its guide takes the bottom: over the resting story, or over another
   // guide once the visitor has walked on from where that guide opened (not over one they tapped to read).
-  else if (ready && !activeGuide && !selectedBuilding && !locationEntry) showGuide(ready);
+  else if (ready && ready !== doneAt && !activeGuide && !selectedBuilding && !locationEntry) showGuide(ready);
   else if (ready && activeGuide && ready !== activeGuide && ready !== guideFrom) showGuide(ready);
 }
 
 // The full text covers the map, so its guide never changes under the reader. When they have walked on to
-// another building meanwhile (the same wait as for opening one), a line under the text says so; tapping it
-// goes there. Walking back takes the line away again.
+// another building meanwhile (the same wait as for opening one), the line under the guide says so instead of
+// naming the next place; tapping it goes there. Walking back brings the next place back.
 let arrival = null; // { key, obs, p, aimed } of the building reached while reading
 const arrivalDwell = createDwell(AREA_DEFAULTS.dwellMs);
 
@@ -445,17 +463,58 @@ function noticeArrival(current, obs, p, aimed) {
 function setArrival(next) {
   if (arrival?.key === next?.key) return;
   arrival = next;
-  if (!next) return $('#card-arrival').replaceChildren();
-  const button = Object.assign(document.createElement('button'), { type: 'button' });
-  const action = Object.assign(document.createElement('b'), { textContent: copy().arrivedAction });
-  button.append(Object.assign(document.createElement('span'), { textContent: copy().arrived.replace('{name}', buildingName(next.key)) }), action);
-  button.addEventListener('click', goToArrival);
-  $('#card-arrival').replaceChildren(button);
+  renderNext();
+}
+
+const walkText = (minutes) => copy().walk.replace('{n}', minutes);
+
+// The one line at the foot of a guide: the building just reached while reading, else the next place to see,
+// else (after the last one) the way back to the map. A building off the suggested route shows none.
+function renderNext() {
+  const stop = activeGuide ? nextStop(activeGuide, openedKeys()) : undefined;
+  const line = arrival ? { id: arrival.key, small: copy().arrivedAction, big: copy().arrived.replace('{name}', buildingName(arrival.key)), run: goToArrival }
+    : stop ? { id: stop.id, small: copy().nextPlace.replace('{walk}', walkText(stop.minutes)), big: buildingName(stop.id), run: () => goToNext(stop) }
+      : stop === null ? { small: copy().lastPlace, big: copy().lastAction, run: () => goToNext(null) } : null;
+  $('#card-next').hidden = !line;
+  $('#card').toggleAttribute('data-next', !!line);
+  if (!line) return $('#card-next').replaceChildren();
+  const make = (tag, props, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const button = make('button', { type: 'button', className: arrival ? 'reached' : '' },
+    make('span', {}, make('small', { textContent: line.small }), make('b', { textContent: line.big })));
+  const photo = state.photos?.[line.id];
+  if (photo) button.prepend(make('img', { alt: '', src: photoUrl(photo).href }));
+  button.addEventListener('click', line.run);
+  $('#card-next').replaceChildren(button);
+}
+
+function setGoal(stop) {
+  if (goal === stop) return;
+  goal = stop;
+  view.setWay(stop?.way ?? null);
+}
+
+// From a guide to the map: the way to the next place with its name below, or just the map after the last one.
+function goToNext(stop) {
+  const reading = guideSheet.stage() === 'expanded' && history.state?.guide;
+  closeGuide();
+  if (reading) history.back(); // the entry the full text had added; nothing is left for popstate to fold
+  setGoal(stop);
+  if (!stop) {
+    doneAt = here;
+    view.goHome(observe()?.point);
+    return restStory();
+  }
+  selectBuilding(stop.id);
+  view.showWay(observe()?.point, $('#map-sheet').offsetHeight);
 }
 
 function goToArrival() {
   const { key, obs, p, aimed } = arrival;
-  setArrival(null);
+  arrival = null; // the guide shown next draws its own line
   if (openedKeys().has(key)) showGuide(key);
   else openBuilding(key, obs, p, aimed);
   if (history.state?.guide) { // the entry the full text had added; popstate finds the panel compact already
@@ -786,6 +845,7 @@ const buildingName = (id) => {
   const building = state.buildings.find((b) => b.id === id);
   return language === 'en' ? building.nameEn : building.name;
 };
+const photoUrl = (photo) => new URL(`../${photo.file}`, import.meta.url);
 const externalLink = (href, textContent) => Object.assign(document.createElement('a'), { href, textContent, target: '_blank', rel: 'noopener' });
 
 function renderGuide(id) {
@@ -815,9 +875,9 @@ function renderGuide(id) {
       if (photoContainer.firstElementChild !== figure) return;
       retryPhoto();
     }, { once: true });
-    credit.replaceChildren(`${copy().photo}: `, externalLink(photo.page, photo.author), ' · ', photo.licenseUrl ? externalLink(photo.licenseUrl, photo.license) : photo.license);
+    credit.replaceChildren(`${copy().photo}: `, externalLink(photo.page, photo.author), ' · ', photo.licenseUrl ? externalLink(photo.licenseUrl, photo.license) : photo.license, ` · ${copy().cropped}`);
     credit.hidden = false;
-    const url = new URL(`../${photo.file}`, import.meta.url);
+    const url = photoUrl(photo);
     if (retry) url.searchParams.set('retry', Date.now());
     image.src = url.href;
     figure.replaceChildren(image);
@@ -829,7 +889,12 @@ function renderGuide(id) {
   }
   requestPhoto();
   $('#card-name').textContent = buildingName(id);
-  $('#card-summary').textContent = entry.summary;
+  $('#card-summary').textContent = entry.short ?? entry.summary;
+  $('#card-look').hidden = !entry.look;
+  $('#card-look-title').textContent = entry.look?.title ?? '';
+  $('#card-look-text').textContent = entry.look?.text ?? '';
+  $('#card-more').hidden = !entry.paragraphs.length;
+  $('#card-more').open = false;
   $('#card-body').replaceChildren(...entry.paragraphs.map(paragraph));
 }
 
@@ -837,6 +902,8 @@ function showGuide(id, { expanded = false, addHistory = true, compactGuide = fal
   if (storySheet.stage() === 'compact') storySheet.close();
   if (activeGuide !== id) renderGuide(id);
   activeGuide = id;
+  if (goal?.id === id) setGoal(null);
+  renderNext();
   guideFrom = here;
   selectedBuilding = id;
   view.select(id);
@@ -922,6 +989,7 @@ function updateLanguage() {
     view.setLanguage(buildingName, strings);
     if (activeGuide) {
       renderGuide(activeGuide);
+      renderNext();
       guideSheet.updateLabels();
     }
     renderMapSheet(observe());

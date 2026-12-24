@@ -1,5 +1,5 @@
 // Leaflet display. Geometry stays in the placement's local metre coordinates.
-import { centroid, rotate } from './geo.js';
+import { centroid, dist, rotate } from './geo.js';
 import { fromView, screenBearing, toView, turnFor } from './camera.js';
 
 const L = window.L;
@@ -73,6 +73,7 @@ function labelLeader(edge, label, center) {
   return [from, closest(label, from)];
 }
 
+const WALKED_ON = 20; // metres: more than a standing visitor's position wanders
 const IDLE_RETURN_MS = 4000; // after the visitor stops moving the map by hand, it goes back to its home view
 
 export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTurn, onIdle }) {
@@ -110,6 +111,7 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
   const buildingsLayer = L.layerGroup().addTo(map);
   map.createPane('ground').style.zIndex = 250;
   map.createPane('buildingArt').style.zIndex = 550; // Above footprints, below building labels.
+  map.createPane('way').style.zIndex = 560; // the way to the next place, over the buildings
   map.createPane('visitorHeading').style.zIndex = 574; // the facing beam, just under the dot
   map.createPane('visitorPosition').style.zIndex = 575;
   const positionLayer = L.layerGroup().addTo(map);
@@ -122,6 +124,11 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
   });
   const dot = L.circleMarker([0, 0], { pane: 'visitorPosition', radius: 7, color: '#fff', weight: 2, fillColor: blue, fillOpacity: 1, interactive: false });
   let placement, boundary, buildings = new Map(), selected = null, fix = null;
+  let way = null; // local points of the way to the next place
+  const wayLines = [{ color: '#fff', weight: 8 }, { color: blue, weight: 4, dashArray: '1 8.5' }]
+    .map((style) => L.polyline([], { pane: 'way', interactive: false, ...style }).addTo(map));
+  const drawWay = () => { for (const line of wayLines) line.setLatLngs(way ? way.map(ll) : []); };
+  let overviewFrom = null; // where the visitor stood when the whole way was shown: the view stays until they walk on
   let home = null; // { zoom, center } the view the map returns to after the visitor looks around
   let facing = null; // true bearing the visitor faces while the compass is fresh, else null
   let turn = 0; // degrees the ground is turned before the camera: 0 north-up, turnFor(heading) heading-up
@@ -248,6 +255,7 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
     // on the home centre.
     goHome(point, bottom = 0) {
       if (!home) return;
+      overviewFrom = null;
       const center = point ? map.unproject(map.project(ll(point), home.zoom).add([0, bottom / 2]), home.zoom) : ll(home.center);
       map.setView(center, home.zoom, { animate: true });
     },
@@ -255,11 +263,27 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
     // while the visitor is looking around by hand (onIdle brings the map back) or the map is moving.
     follow(point, bottom = 0) {
       if (!home || handMoved || touching || moving) return;
+      if (overviewFrom && dist(point, overviewFrom) < WALKED_ON) return;
       const { x, y } = map.getSize();
       const at = map.latLngToContainerPoint(ll(point));
       const clear = y - bottom;
       if (Math.abs(at.x - x / 2) < x * 0.25 && Math.abs(at.y - clear / 2) < clear * 0.15) return;
       this.goHome(point, bottom);
+    },
+    setWay(points) {
+      way = points;
+      overviewFrom = null;
+      drawWay();
+    },
+    // The whole way in view above a bottom panel, with the visitor; no closer than the home zoom.
+    showWay(point, bottom = 0) {
+      if (!way) return;
+      const ends = [...way, ...(point ? [point] : [])].map(ll);
+      if (buildings.has(selected)) ends.push(buildings.get(selected).center);
+      map.fitBounds(L.latLngBounds(ends), {
+        paddingTopLeft: [48, 96], paddingBottomRight: [48, bottom + 48], maxZoom: home?.zoom, animate: true,
+      });
+      overviewFrom = point ?? null;
     },
     panTo(point, zoom, bottom = 0) {
       map.setView(ll(point), zoom ?? Math.max(map.getZoom(), 18));
@@ -273,6 +297,7 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
       reprojections.length = 0;
       boundary = L.polygon([], palaceEdge).addTo(buildingsLayer);
       draw(() => boundary.setLatLngs(area.boundary.map(ll)));
+      draw(drawWay);
       for (const apron of area.aprons ?? []) {
         const terrace = L.polygon([], { pane: 'ground', interactive: false, color: '#b9ab90', weight: 1.5, fillColor: '#eadfc6', fillOpacity: 1 }).addTo(buildingsLayer);
         draw(() => terrace.setLatLngs(apron.map(ll)));
