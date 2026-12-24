@@ -456,10 +456,9 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 .walk-bar {
   position: fixed; z-index: 1100; top: calc(var(--safe-t, 0px) + 70px); left: 12px; right: 60px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 6px 6px 6px 12px; border-radius: 14px; background: #1d2a3a; color: #fff; box-shadow: 0 4px 14px #0003;
+  padding: 5px; border-radius: 14px; background: #1d2a3a; color: #fff; box-shadow: 0 4px 14px #0003;
 }
 .walk-bar[hidden] { display: none; }
-.walk-bar b { flex: none; font-size: 12px; font-weight: 600; color: #b9c9de; }
-#walk-stops { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.walk-bar button { min-height: 44px; padding: 0 11px; border: 0; border-radius: 10px; background: #fff; color: #1657c6; font: inherit; font-size: 14px; font-weight: 700; }
+#walk-stops { display: flex; flex: 1; flex-wrap: wrap; gap: 5px; }
+.walk-bar button { flex: 1 0 auto; min-height: 44px; padding: 0 7px; border: 0; border-radius: 10px; background: #fff; color: #1657c6; font: inherit; font-size: 14px; font-weight: 700; }
 .walk-bar button:last-child { background: #34465d; color: #fff; }

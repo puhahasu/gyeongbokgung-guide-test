@@ -171,7 +171,7 @@ function renderWalk() {
   };
   $('#walk-stops').replaceChildren(
     ...WALK.stops.map((stop) => button(state.buildings.find((b) => b.id === stop.building).name, () => walkTo(stop))),
-    button('처음부터', walkRestart),
+    button('처음', walkRestart),
   );
 }
 

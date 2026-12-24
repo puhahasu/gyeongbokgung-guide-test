@@ -8,6 +8,8 @@ export const WALK = {
   start: [-7, -525], // the square before the palace, where nothing opens
   stops: [
     { building: 'gwanghwamun', point: [-7, -462] }, // the terrace before the gate
+    { building: 'heungnyemun', point: [0, -345] }, // the yard before the second gate
+    { building: 'geunjeongmun', point: [4, -255] }, // the yard before the throne hall's gate
     { building: 'geunjeongjeon', point: [8, -182] }, // the yard before the hall
   ],
 };
