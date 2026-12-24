@@ -1,0 +1,120 @@
+/* Colours, type and the next-place bar are those of mockups/visit. The striped row on top belongs to the mockup, not the app. */
+:root {
+  --paper: #fff; --brand: #1657c6; --ink: #17283a; --body: #394c60; --muted: #526478; --line: #dce4e8; --beige: #fbf6ea;
+  --gutter: 20px; --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100dvh; overflow: hidden;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: var(--ink); background: var(--paper);
+}
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, p, figure, ul, blockquote { margin: 0; padding: 0; }
+h1, h2, p, figcaption, blockquote { word-break: keep-all; overflow-wrap: break-word; }
+#pick { display: flex; align-items: center; gap: 5px; padding: calc(4px + var(--safe-t)) 8px 4px; background: repeating-linear-gradient(-45deg, #4a4a4a 0 8px, #565656 8px 16px); color: #fff; font-size: 12.5px; font-weight: 650; }
+#pick span { flex: none; padding: 0 3px; }
+#pick a { flex: 1; min-height: 34px; display: grid; place-items: center; border-radius: 7px; background: #2e2e2e; white-space: nowrap; }
+#pick a[aria-current="true"] { background: #ffd84a; color: #222; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 0 12px 0 var(--gutter); border-bottom: 1px solid var(--line); }
+.brand { color: var(--brand); font-size: 19px; font-weight: 750; line-height: 1.25; letter-spacing: -.035em; }
+html[lang="en"] .brand { font-size: 16px; }
+.lang { display: flex; flex: none; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.lang button { min-height: 38px; padding: 0 10px; border: 0; background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 650; }
+.lang button[aria-pressed="true"] { background: #eaf2ff; color: var(--brand); }
+main { min-height: 0; overflow: hidden auto; background: var(--paper); }
+h1 { font-size: 24px; line-height: 1.3; letter-spacing: -.03em; text-wrap: balance; }
+article { padding: 14px var(--gutter) 18px; }
+article h2 { margin-top: 20px; font-size: 18px; line-height: 1.4; letter-spacing: -.02em; }
+.lead { margin-top: 4px; font-size: 17px; font-weight: 650; line-height: 1.5; }
+.hint { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.drawn { position: absolute; left: 10px; top: 10px; padding: 2px 9px; border-radius: 8px; background: #fffffee0; color: var(--body); font-size: 12px; font-weight: 600; pointer-events: none; }
+
+/* A: one window on the yard, two times. The photo and the drawing share a viewpoint, so they lie exactly on each other. */
+.window { position: relative; height: 46%; min-height: 230px; background: #cfe0ea; }
+.pano { height: 100%; overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pano::-webkit-scrollbar { display: none; }
+.pano > div { position: relative; top: -27%; height: 142%; aspect-ratio: 16 / 9; }  /* less sky, bigger people */
+.pano img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .45s; }
+.window.now #then { opacity: 0; }
+.when { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; padding: 4px; border-radius: 14px; background: #fffffff2; box-shadow: 0 2px 10px #17283a44; }
+.when button { min-width: 112px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: var(--body); font-weight: 700; white-space: nowrap; }
+.when button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.who { list-style: none; }
+.who li { display: flex; gap: 13px; align-items: center; margin-top: 11px; }
+.who i { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--beige) no-repeat; border: 1px solid #e3d8bf; }
+.who .red { background-image: url(img/clothes.jpg); background-size: 275px; background-position: -50px -10px; }
+.who .green { background-image: url(img/clothes.jpg); background-size: 275px; background-position: -160px -10px; }
+.who .king { background-image: url(img/throne.jpg); background-size: 150px; background-position: 50% 48%; }
+.who .pencil { background-image: url(img/pencil.jpg); background-size: cover; background-position: 50% 50%; }
+.who b, .two b { display: block; font-size: 16px; line-height: 1.4; }
+.who span, .two span { display: block; color: var(--body); font-size: 15px; line-height: 1.5; }
+
+/* B: one man, five pictures. Tap the right side to go on, the left side to go back. */
+#b { display: flex; flex-direction: column; overflow: hidden; }
+.story { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--beige); }
+.shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 82%; opacity: 0; transition: opacity .3s; }
+.shots img.shown { opacity: 1; }
+.shots .one { object-fit: cover; object-position: 7% 50%; }
+.shots .stone { object-position: 4% 100%; transform: scale(1.35); transform-origin: 4% 80%; }
+.steps { position: absolute; left: 12px; right: 12px; top: 9px; display: flex; gap: 5px; }
+.steps i { flex: 1; height: 4px; border-radius: 2px; background: #17283a45; box-shadow: 0 0 0 1px #ffffff70; }
+.steps i.done { background: var(--brand); }
+#b .drawn { top: auto; bottom: 10px; }
+.story button { position: absolute; top: 0; bottom: 0; border: 0; background: none; padding: 0; }
+.story .back { left: 0; width: 36%; } .story .on { right: 0; width: 64%; }
+.story button::after { content: ''; position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: #ffffffe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M18 13l9 9-9 9' fill='none' stroke='%231657c6' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); box-shadow: 0 1px 6px #17283a44; }
+.story .on::after { right: 10px; } .story .back::after { left: 10px; transform: scaleX(-1); }
+.story button:disabled { visibility: hidden; }
+.caption { flex: none; min-height: 142px; padding: 14px var(--gutter) 12px; }
+.caption p { margin-top: 5px; color: var(--body); font-size: 16px; line-height: 1.55; }
+
+/* C: a short tale to scroll, with pictures between the lines. */
+.tale { background: var(--beige); }
+.tale .top { position: relative; margin-top: -14px; margin-bottom: 14px; }
+.tale .rows { aspect-ratio: 3 / 2; object-fit: cover; object-position: 4% 100%; }
+.tale .where { color: var(--brand); font-size: 14px; font-weight: 700; }
+.tale h1 { font-size: 27px; }
+.tale > p { margin-top: 13px; font-size: 17px; line-height: 1.75; }
+.tale > p.where { margin-top: 0; font-size: 14px; }
+.tale .open { font-weight: 650; }
+.tale figure { margin-top: 15px; }
+.tale figure.wide { margin-inline: calc(-1 * var(--gutter)); }
+.tale figure img { display: block; width: 100%; }
+.tale svg { display: block; width: 100%; }
+.tale .stones { aspect-ratio: 16 / 9; object-fit: cover; object-position: 0 82%; }
+.tale figcaption { padding: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.tale .wide figcaption { padding-inline: var(--gutter); }
+blockquote { margin-top: 16px; text-align: center; }
+blockquote b { display: block; color: #a8332a; font: 800 46px/1.2 AppleMyungjo, 'Nanum Myeongjo', Georgia, serif; }
+blockquote span { display: block; margin-top: 4px; color: var(--body); font-size: 15px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+
+.tail { margin-top: 10px; }
+summary { display: flex; align-items: center; min-height: 44px; color: var(--brand); font-size: 15px; font-weight: 650; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(45deg); }
+details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.more p, .about p { margin-bottom: 11px; color: var(--body); font-size: 15.5px; line-height: 1.7; }
+.credits { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; }
+.credits a { text-decoration: underline; }
+/* The same bar as in mockups/visit. */
+#next { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px var(--gutter) calc(8px + var(--safe-b)); background: var(--brand); color: #fff; }
+#next img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+#next span { flex: 1; min-width: 0; }
+#next small { display: block; font-size: 13px; line-height: 1.35; opacity: .92; }
+#next b { display: block; font-size: 18px; line-height: 1.3; letter-spacing: -.02em; }
+#next::after { content: ''; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2.5px solid #fff; border-top: 2.5px solid #fff; transform: rotate(45deg); }
+#toast { position: fixed; z-index: 9; left: 20px; right: 20px; bottom: calc(76px + var(--safe-b)); padding: 11px 14px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14px; text-align: center; word-break: keep-all; }
+@media (max-height: 730px) {
+  .bar { min-height: 46px; }
+  .lang button { min-height: 34px; }
+  #pick a { min-height: 30px; }
+  .caption { min-height: 124px; padding: 10px var(--gutter) 8px; }
+  .caption h1 { font-size: 21px; }
+  .caption p { margin-top: 3px; font-size: 15px; line-height: 1.5; }
+}
