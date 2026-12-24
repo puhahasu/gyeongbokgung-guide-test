@@ -11,7 +11,7 @@ import { withZones } from './zones.js';
 import { REGION_DEFAULTS, buildRegions } from './regions.js';
 import { createStorySheet } from './story-sheet.js';
 import { languageCopy, locationCopy } from './copy.js';
-import { WALK } from './walk.js';
+import { SCENES, START, pointAlong } from './walk.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -137,42 +137,72 @@ function stepInto(id) {
 
 // ---- the virtual visit: ?walk=1 -------------------------------------------------
 
-// Straight to a stop, from the start screen or anywhere else; its guide opens in the same moment.
-function walkTo({ point }) {
+let walkTimer = null;
+
+function clearScene() {
+  clearInterval(walkTimer);
   if (activeGuide) closeGuide();
   selectedBuilding = null;
   view.select(null);
+}
+
+function playScene(scene) {
+  const { path, seconds = 0, arrive = false, opened = [], guide, reading = false } = scene;
+  const place = (share) => {
+    state.sim.point = pointAlong(path, share);
+    refresh();
+  };
+  clearScene();
+  state.visits = opened.map((id) => ({ id: makeId(), kind: 'open', mode: state.mode, placement: structuredClone(state.placement), buildingId: id, placeId: id }));
+  state.sim.point = path[0];
   if (locationEntry) leaveLocationEntry();
-  state.sim.point = point;
-  dwell = createDwell(0); // no wait, for this arrival only
+  dwell = createDwell(arrive ? 0 : AREA_DEFAULTS.dwellMs);
   refresh();
-  view.goHome(point, guideSheet.inset()); // even if the map was moved by hand
+  if (guide) showGuide(guide);
+  view.goHome(path[0], guideSheet.inset()); // even if the map was moved by hand
+  if (reading) showGuide(guide, { expanded: true, compactGuide: true });
+  if (path.length > 1 && !seconds) place(1);
+  else if (seconds) {
+    const began = performance.now();
+    walkTimer = setInterval(() => {
+      const share = (performance.now() - began) / 1000 / seconds;
+      if (share >= 1) clearInterval(walkTimer);
+      place(share);
+    }, 100);
+  }
+  markScene(scene);
 }
 
 function walkRestart() {
-  if (activeGuide) closeGuide();
-  selectedBuilding = null;
-  view.select(null);
+  clearScene();
   state.visits = [];
-  state.sim.point = WALK.start;
+  state.sim.point = START;
   enterMap();
   refresh();
+  markScene(null);
+}
+
+function markScene(scene) {
+  $('#walk-title').textContent = scene?.title ?? '숫자를 누르면 그 장면으로 가요';
+  [...$('#walk-scenes').children].forEach((button, i) => button.setAttribute('aria-pressed', String(!!scene && SCENES[i] === scene)));
 }
 
 function renderWalk() {
   if (!walking) return;
   $('#walk-bar').hidden = false;
-  const button = (text, go) => {
+  const button = (text, label, go) => {
     const el = document.createElement('button');
     el.type = 'button';
     el.textContent = text;
+    el.setAttribute('aria-label', label);
     el.addEventListener('click', go);
     return el;
   };
-  $('#walk-stops').replaceChildren(
-    ...WALK.stops.map((stop) => button(state.buildings.find((b) => b.id === stop.building).name, () => walkTo(stop))),
-    button('처음부터', walkRestart),
+  $('#walk-scenes').replaceChildren(
+    ...SCENES.map((scene, i) => button(i + 1, `${i + 1}. ${scene.title}`, () => playScene(scene))),
+    button('처음', '처음 화면', walkRestart),
   );
+  markScene(null);
 }
 
 // ---- placement: where the layout sits on the ground ---------------------------
@@ -382,6 +412,7 @@ function refresh() {
   // A compact panel (story or guide) leaves the map in view, so the dwell keeps running under it.
   const watching = !document.hidden && !$('#map').inert && !document.querySelector('dialog[open]:not([data-stage="compact"])');
   const ready = dwell.update(watching ? current : null, Date.now(), aimed ? AREA_DEFAULTS.aimedSpeedup : 1);
+  noticeArrival(current, obs, p, aimed);
   const opened = openedKeys();
   view.setVisited(opened);
   view.setPosition(obs && { point: obs.point });
@@ -396,6 +427,42 @@ function refresh() {
   // guide once the visitor has walked on from where that guide opened (not over one they tapped to read).
   else if (ready && !activeGuide && !selectedBuilding && !locationEntry) showGuide(ready);
   else if (ready && activeGuide && ready !== activeGuide && ready !== guideFrom) showGuide(ready);
+}
+
+// The full text covers the map, so its guide never changes under the reader. When they have walked on to
+// another building meanwhile (the same wait as for opening one), a line under the text says so; tapping it
+// goes there. Walking back takes the line away again.
+let arrival = null; // { key, obs, p, aimed } of the building reached while reading
+const arrivalDwell = createDwell(AREA_DEFAULTS.dwellMs);
+
+function noticeArrival(current, obs, p, aimed) {
+  const reading = !document.hidden && activeGuide && guideSheet.stage() === 'expanded';
+  const reached = arrivalDwell.update(reading ? current : null, Date.now(), aimed ? AREA_DEFAULTS.aimedSpeedup : 1);
+  if (reached) setArrival(reached !== activeGuide && reached !== guideFrom ? { key: reached, obs, p, aimed } : null);
+  else if (arrival && !document.hidden && !reading) setArrival(null);
+}
+
+function setArrival(next) {
+  if (arrival?.key === next?.key) return;
+  arrival = next;
+  if (!next) return $('#card-arrival').replaceChildren();
+  const button = Object.assign(document.createElement('button'), { type: 'button' });
+  const action = Object.assign(document.createElement('b'), { textContent: copy().arrivedAction });
+  button.append(Object.assign(document.createElement('span'), { textContent: copy().arrived.replace('{name}', buildingName(next.key)) }), action);
+  button.addEventListener('click', goToArrival);
+  $('#card-arrival').replaceChildren(button);
+}
+
+function goToArrival() {
+  const { key, obs, p, aimed } = arrival;
+  setArrival(null);
+  if (openedKeys().has(key)) showGuide(key);
+  else openBuilding(key, obs, p, aimed);
+  if (history.state?.guide) { // the entry the full text had added; popstate finds the panel compact already
+    returnToCompactGuide = true;
+    history.back();
+  }
+  refresh();
 }
 
 // Sensor events arrive many times a second; redraw at most ~5 times a second.
@@ -530,7 +597,7 @@ function showLocationEntry(stage) {
   if (!stage) return;
   const [title, message, action] = locationCopy[language][stage];
   $('#location-entry-title').textContent = title;
-  $('#location-entry-message').textContent = walking ? '지금은 가상 체험이에요. 위쪽 버튼을 누르면 그 건물 앞으로 바로 가요.' : message;
+  $('#location-entry-message').textContent = walking ? '지금은 가상 체험이에요. 위쪽 숫자를 누르면 관람 장면이 바로 나와요.' : message;
   $('#location-entry-intro').hidden = stage !== 'intro';
   $('#location-entry-map-only').hidden = stage !== 'failed' && stage !== 'denied'; // a way on without location
   $('#location-entry-action').hidden = !action;
@@ -1090,7 +1157,7 @@ async function start() {
   loadStoredVisits();
   const saved = loadSetting(placementKey(), null);
   setPlacement(!walking && validPlacement(saved) ? saved : realPlacement());
-  if (walking) state.sim.point = WALK.start;
+  if (walking) state.sim.point = START;
   updateLanguage(); // again, now that the guides and the palace story have loaded
   renderWalk();
   enterMap();

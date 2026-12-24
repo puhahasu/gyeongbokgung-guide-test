@@ -355,6 +355,15 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 }
 #card[data-stage="compact"] :is(#card-body, #card-photo-credit) { grid-column: 1 / -1; }
 #card[data-stage="compact"]:not([data-dragging]) :is(#card-body, #card-photo-credit) { display: none; }
+#card-arrival { flex: none; }
+#card-arrival button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: calc(56px + var(--safe-b)); padding: 8px max(var(--gutter), calc((100vw - 636px) / 2)) calc(8px + var(--safe-b));
+  border: 0; border-top: 1px solid #cfdcf5; background: #eaf1ff; color: #1d2a3a; font: inherit; font-size: 16px; font-weight: 600; text-align: left; word-break: keep-all;
+}
+#card-arrival b { flex: none; color: #1657c6; }
+#card-arrival b::after { content: ' ›'; }
+#card:not([data-stage="expanded"]) #card-arrival { display: none; }
 #card-name { margin: 0 0 12px; font-size: 29px; line-height: 1.25; letter-spacing: -.04em; word-break: keep-all; text-wrap: balance; }
 #card-name:focus, #palace-story-title:focus { outline: none; }
 #support :focus { outline: none; } /* no focus ring or tap flash anywhere in the support dialog */

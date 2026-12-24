@@ -22,8 +22,8 @@
   </header>
   <main id="map" aria-label="경복궁 지도" inert></main>
   <section id="walk-bar" class="walk-bar" aria-label="가상 체험" hidden>
-    <b>바로 가기</b>
-    <div id="walk-stops"></div>
+    <p id="walk-title" role="status"></p>
+    <div id="walk-scenes"></div>
   </section>
   <p id="start-note" role="status">지도를 불러오는 중이에요.</p>
   <section id="location-entry" class="sheet building-preview" aria-labelledby="location-entry-title" hidden>
@@ -123,6 +123,7 @@
       <div id="card-body" class="card-body"></div>
       <footer id="card-photo-credit" class="card-credits" hidden></footer>
     </article>
+    <div id="card-arrival" role="status"></div>
     <button id="card-grip" class="sheet-grip" type="button" data-sheet-grip aria-expanded="false"><span></span></button>
   </dialog>
   <dialog id="palace-story" data-stage="closed" aria-labelledby="palace-story-title">

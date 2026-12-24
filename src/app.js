@@ -412,6 +412,7 @@ function refresh() {
   // A compact panel (story or guide) leaves the map in view, so the dwell keeps running under it.
   const watching = !document.hidden && !$('#map').inert && !document.querySelector('dialog[open]:not([data-stage="compact"])');
   const ready = dwell.update(watching ? current : null, Date.now(), aimed ? AREA_DEFAULTS.aimedSpeedup : 1);
+  noticeArrival(current, obs, p, aimed);
   const opened = openedKeys();
   view.setVisited(opened);
   view.setPosition(obs && { point: obs.point });
@@ -426,6 +427,42 @@ function refresh() {
   // guide once the visitor has walked on from where that guide opened (not over one they tapped to read).
   else if (ready && !activeGuide && !selectedBuilding && !locationEntry) showGuide(ready);
   else if (ready && activeGuide && ready !== activeGuide && ready !== guideFrom) showGuide(ready);
+}
+
+// The full text covers the map, so its guide never changes under the reader. When they have walked on to
+// another building meanwhile (the same wait as for opening one), a line under the text says so; tapping it
+// goes there. Walking back takes the line away again.
+let arrival = null; // { key, obs, p, aimed } of the building reached while reading
+const arrivalDwell = createDwell(AREA_DEFAULTS.dwellMs);
+
+function noticeArrival(current, obs, p, aimed) {
+  const reading = !document.hidden && activeGuide && guideSheet.stage() === 'expanded';
+  const reached = arrivalDwell.update(reading ? current : null, Date.now(), aimed ? AREA_DEFAULTS.aimedSpeedup : 1);
+  if (reached) setArrival(reached !== activeGuide && reached !== guideFrom ? { key: reached, obs, p, aimed } : null);
+  else if (arrival && !document.hidden && !reading) setArrival(null);
+}
+
+function setArrival(next) {
+  if (arrival?.key === next?.key) return;
+  arrival = next;
+  if (!next) return $('#card-arrival').replaceChildren();
+  const button = Object.assign(document.createElement('button'), { type: 'button' });
+  const action = Object.assign(document.createElement('b'), { textContent: copy().arrivedAction });
+  button.append(Object.assign(document.createElement('span'), { textContent: copy().arrived.replace('{name}', buildingName(next.key)) }), action);
+  button.addEventListener('click', goToArrival);
+  $('#card-arrival').replaceChildren(button);
+}
+
+function goToArrival() {
+  const { key, obs, p, aimed } = arrival;
+  setArrival(null);
+  if (openedKeys().has(key)) showGuide(key);
+  else openBuilding(key, obs, p, aimed);
+  if (history.state?.guide) { // the entry the full text had added; popstate finds the panel compact already
+    returnToCompactGuide = true;
+    history.back();
+  }
+  refresh();
 }
 
 // Sensor events arrive many times a second; redraw at most ~5 times a second.

@@ -21,6 +21,7 @@ export const languageCopy = {
     supportAction: '커피 한 잔 사 주기', supportFeedback: '피드백으로 응원하기',
     supportNote: '즐겁게 둘러보셨나요? 커피 한 잔으로 응원해 주세요.', supportOpen: '응원하기',
     readMore: '자세히 보기', collapseGuide: '건물 안내 줄이기', collapseStory: '경복궁 이야기 줄이기',
+    arrived: '{name}에 도착했어요', arrivedAction: '안내 보기',
   },
   en: {
     brand: 'Gyeongbokgung Easy Guide', map: 'Gyeongbokgung Palace map', locate: 'My location', headingUp: 'Turn the map to the way I face',
@@ -41,6 +42,7 @@ export const languageCopy = {
     supportAction: 'Buy me a coffee', supportFeedback: 'Send feedback instead',
     supportNote: 'Enjoyed your visit? Buy me a coffee.', supportOpen: 'Buy me a coffee',
     readMore: 'Read more', collapseGuide: 'Collapse building guide', collapseStory: 'Collapse the story',
+    arrived: 'You’ve reached {name}', arrivedAction: 'See guide',
   },
 };
 
