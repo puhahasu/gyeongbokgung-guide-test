@@ -1,11 +1,13 @@
-// The virtual visit (?walk=1): one full cycle of the guide without being at the palace. A simulated visitor
-// walks a short path to one building; judging, the wait and the guide are the app's own, nothing is faked.
+// The virtual visit (?walk=1): the guide's full cycle without being at the palace. A simulated visitor walks
+// from stop to stop; position judging, the wait and the guide are the app's own. Only the stop being walked
+// to may open, so buildings passed on the way (흥례문, 근정문) stay quiet while two places are being tested.
 
-export const WALK = {
-  building: 'gwanghwamun',
-  path: [[-7, -525], [-7, -462]], // from the square, onto the terrace in front of the gate (metres, x east, y north)
-  speed: 9, // m/s: a brisk stand-in for walking, so the sixty metres take about seven seconds
-};
+// Paths in metres (x east, y north), each starting where the one before ended. speed in m/s: faster than
+// real walking, so the legs take about 7 and 14 seconds.
+export const WALK = [
+  { building: 'gwanghwamun', speed: 9, path: [[-7, -525], [-7, -462]] }, // the square → the terrace before the gate
+  { building: 'geunjeongjeon', speed: 20, path: [[-7, -462], [-7, -426], [0, -312], [4, -226], [8, -182]] }, // through the gates → the yard
+];
 
 const between = ([ax, ay], [bx, by]) => Math.hypot(bx - ax, by - ay);
 

@@ -138,20 +138,28 @@ function stepInto(id) {
 
 // ---- the virtual visit: ?walk=1 -------------------------------------------------
 
-const walk = { distance: 0, timer: null, last: 0, read: false };
-const walkLength = pathLength(WALK.path);
+const walk = { stop: 0, distance: 0, timer: null, last: 0, read: false };
+const walkLeg = () => WALK[walk.stop];
+const walkLength = () => pathLength(walkLeg().path);
+const walkArrived = () => openedKeys().has(walkLeg().building) && walk.distance === walkLength();
 
 function renderWalk() {
   if (!walking) return;
   $('#walk-bar').hidden = Boolean(locationEntry);
-  const arrived = openedKeys().has(WALK.building);
-  const left = Math.ceil((walkLength - walk.distance) / 10) * 10;
-  const name = state.buildings.find((b) => b.id === WALK.building).name;
-  const [status, action] = arrived ? [walk.read ? `${name} 안내를 다 둘러봤어요.` : `${name}에 도착했어요. 안내를 펼쳐 읽어 보세요.`, '처음부터 다시']
+  const nameAt = (stop) => state.buildings.find((b) => b.id === WALK[stop].building).name;
+  const left = Math.ceil((walkLength() - walk.distance) / 10) * 10;
+  const name = nameAt(walk.stop);
+  const [status, action] = walkArrived()
+    ? [walk.read ? `${name} 안내를 다 둘러봤어요.` : `${name}에 도착했어요. 안내를 펼쳐 읽어 보세요.`, walk.stop + 1 < WALK.length ? `${nameAt(walk.stop + 1)}으로 가기` : '처음부터 다시']
     : walk.timer ? [left ? `${name}까지 약 ${left}m` : `${name} 앞이에요. 잠시 서 있으면 안내가 열려요.`, '멈추기']
       : [walk.distance ? `잠시 멈췄어요. ${name}까지 약 ${left}m` : `${name} 앞 광장에 있어요.`, walk.distance ? '이어서 걷기' : '걸어가기'];
   if ($('#walk-status').textContent !== status) $('#walk-status').textContent = status;
   $('#walk-action').textContent = action;
+}
+
+function startWalk() {
+  walk.last = performance.now();
+  walk.timer = setInterval(stepWalk, 100);
 }
 
 function stopWalk() {
@@ -161,33 +169,40 @@ function stopWalk() {
 
 function stepWalk() {
   const now = performance.now();
-  if (!document.hidden) walk.distance = Math.min(walkLength, walk.distance + WALK.speed * Math.min(1, (now - walk.last) / 1000));
+  if (!document.hidden) walk.distance = Math.min(walkLength(), walk.distance + walkLeg().speed * Math.min(1, (now - walk.last) / 1000));
   walk.last = now;
-  state.sim.point = pointAlong(WALK.path, walk.distance);
+  state.sim.point = pointAlong(walkLeg().path, walk.distance);
   refresh();
-  if (openedKeys().has(WALK.building) && walk.distance === walkLength) stopWalk();
+  if (walkArrived()) stopWalk();
   renderWalk();
 }
 
-function resetWalk() {
-  stopWalk();
-  walk.distance = 0;
-  walk.read = false;
-  state.visits = [];
-  state.sim.point = pointAlong(WALK.path, 0);
+function clearGuide() {
   if (activeGuide) closeGuide();
   selectedBuilding = null;
   view.select(null);
+}
+
+function toWalkStop(stop) {
+  stopWalk();
+  Object.assign(walk, { stop, distance: 0, read: false });
+  clearGuide();
+}
+
+function resetWalk() {
+  toWalkStop(0);
+  state.visits = [];
+  state.sim.point = pointAlong(walkLeg().path, 0);
   enterMap();
 }
 
 function walkAction() {
-  if (openedKeys().has(WALK.building)) return resetWalk();
-  if (walk.timer) stopWalk();
-  else {
-    walk.last = performance.now();
-    walk.timer = setInterval(stepWalk, 100);
-  }
+  if (walkArrived()) {
+    if (walk.stop + 1 === WALK.length) return resetWalk();
+    toWalkStop(walk.stop + 1);
+    startWalk();
+  } else if (walk.timer) stopWalk();
+  else startWalk();
   renderWalk();
 }
 
@@ -397,7 +412,8 @@ function refresh() {
   here = current;
   // A compact panel (story or guide) leaves the map in view, so the dwell keeps running under it.
   const watching = !document.hidden && !$('#map').inert && !document.querySelector('dialog[open]:not([data-stage="compact"])');
-  const ready = dwell.update(watching ? current : null, Date.now(), aimed ? AREA_DEFAULTS.aimedSpeedup : 1);
+  const mayOpen = !walking || current === walkLeg().building;
+  const ready = dwell.update(watching && mayOpen ? current : null, Date.now(), aimed ? AREA_DEFAULTS.aimedSpeedup : 1);
   const opened = openedKeys();
   view.setVisited(opened);
   view.setPosition(obs && { point: obs.point });
@@ -547,7 +563,7 @@ function showLocationEntry(stage) {
   if (!stage) return;
   const [title, message, action] = locationCopy[language][stage];
   $('#location-entry-title').textContent = title;
-  $('#location-entry-message').textContent = walking ? '지금은 가상 체험이에요. 위치를 허용하지 않아도 광화문까지 걸어가 볼 수 있어요.' : message;
+  $('#location-entry-message').textContent = walking ? '지금은 가상 체험이에요. 위치를 허용하지 않아도 광화문과 근정전을 차례로 가 볼 수 있어요.' : message;
   $('#location-entry-intro').hidden = stage !== 'intro';
   $('#location-entry-map-only').hidden = stage !== 'failed' && stage !== 'denied'; // a way on without location
   $('#location-entry-action').hidden = !action;
@@ -1108,7 +1124,7 @@ async function start() {
   loadStoredVisits();
   const saved = loadSetting(placementKey(), null);
   setPlacement(!walking && validPlacement(saved) ? saved : realPlacement());
-  if (walking) state.sim.point = pointAlong(WALK.path, 0);
+  if (walking) state.sim.point = pointAlong(walkLeg().path, 0);
   updateLanguage(); // again, now that the guides and the palace story have loaded
   enterMap();
 }
