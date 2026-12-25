@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>근정전 상세 화면 시안 2</title>
+  <style>
+    :root { --brand: #1657c6; --ink: #17283a; --body: #394c60; --muted: #526478; --line: #dce4e8; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; word-break: keep-all; }
+    main { max-width: 480px; margin: 0 auto; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    h1, h2, h3, p { margin: 0; }
+    button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .hero { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .text { padding: 16px 20px 0; }
+    h1 { font-size: 28px; line-height: 1.3; letter-spacing: -.04em; }
+    .lead { margin-top: 4px; font-size: 17px; font-weight: 650; line-height: 1.5; }
+    h2 { margin-top: 24px; font-size: 19px; line-height: 1.4; letter-spacing: -.02em; }
+    .how { color: var(--muted); font-size: 14px; }
+
+    /* first look: all three at once */
+    .spots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .spots button { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; text-align: left; }
+    .spots img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .spots b { display: block; padding: 8px 8px 10px; font-size: 15px; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+    .spots svg { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; padding: 7px; border-radius: 50%; background: #ffffffeb; color: var(--ink); }
+    svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    details { margin-top: 20px; border-top: 1px solid var(--line); }
+    summary { display: flex; align-items: center; min-height: 48px; color: var(--brand); font-size: 15px; font-weight: 650; list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    details p { margin-bottom: 12px; color: var(--body); line-height: 1.75; }
+    footer { padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    footer a { color: inherit; }
+
+    /* close look: one at a time, whole photo, zoomable */
+    dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #0d151e; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
+    dialog[open] { display: flex; flex-direction: column; }
+    dialog::backdrop { background: #0d151e; }
+    .stage { position: relative; flex: 1; min-height: 0; margin-top: env(safe-area-inset-top, 0px); }
+    .track { display: flex; height: 100%; }
+    .track.move { transition: transform .26s ease-out; }
+    .slide { flex: 0 0 100%; min-width: 0; height: 100%; }
+    .slide img { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; -webkit-touch-callout: none; will-change: transform; }
+    .slide img.move { transition: transform .22s ease-out; }
+    .zoomed .slide:not(.now) { visibility: hidden; }
+    .close { position: absolute; z-index: 2; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #0d151eb8; color: #fff; }
+    .close svg { width: 20px; height: 20px; }
+    .hint { position: absolute; z-index: 1; bottom: 14px; left: 50%; width: max-content; max-width: calc(100% - 24px); padding: 7px 14px; border-radius: 99px; background: #0d151ecc; color: #fff; font-size: 14px; pointer-events: none; transform: translateX(-50%); transition: opacity .3s; }
+    .hint.off { opacity: 0; }
+    .panel { position: relative; z-index: 1; padding: 16px 20px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; transition: transform .22s ease-out; }
+    .zoomed .panel { transform: translateY(100%); }
+    .words { display: grid; width: 100%; max-width: 440px; margin: 0 auto; }
+    .words > div { grid-area: 1 / 1; visibility: hidden; }
+    .words > .now { visibility: visible; }
+    .panel h3 { font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
+    .panel p { margin-top: 4px; color: var(--body); font-size: 16px; line-height: 1.6; }
+    .turn { display: flex; align-items: center; justify-content: space-between; max-width: 440px; margin: 8px auto 0; color: var(--muted); font-size: 15px; font-weight: 650; }
+    .turn button { min-width: 72px; min-height: 44px; color: var(--brand); }
+    .turn button:first-child { text-align: left; }
+    .turn button:last-child { text-align: right; }
+    .turn button:disabled { visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) { .track.move, .slide img.move, .panel, .hint { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="hero" src="img/hall.jpg" alt="근정전 정면">
+    <div class="text">
+      <h1>근정전</h1>
+      <p class="lead">왕이 즉위하고 나라의 큰 의식을 치르던, 경복궁의 중심 건물이에요.</p>
+      <h2>이 세 가지를 찾아보세요</h2>
+      <p class="how">사진을 누르면 크게 살펴볼 수 있어요.</p>
+      <div class="spots"></div>
+      <details><summary>근정전 이야기 더 읽기</summary>
+        <p>근정전이라는 이름에는 왕이 부지런히 나라를 다스려야 한다는 뜻이 담겨 있어요.</p>
+        <p>1418년, 세종이 이곳에서 왕위에 올라 신하들의 축하 인사를 받았어요. 그때의 건물은 임진왜란 때 불타 사라졌습니다. 지금 보이는 건물은 270여 년이 지난 1867년, 고종 때 다시 지은 거예요. 그해 고종도 새 근정전에 앉아 신하들의 축하를 받았습니다.</p>
+      </details>
+      <footer>사진(크기를 줄였고 작은 사진은 일부만 보여요): 건물 <a href="https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg">Basile Morin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · 돌 <a href="https://commons.wikimedia.org/wiki/File:Geunjeongjeon10.JPG">hyolee2</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · 왕의 자리 <a href="https://commons.wikimedia.org/wiki/File:Seoul_Throne_in_Geunjeongjeon_01.jpg">Spike</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · 원숭이 <a href="https://commons.wikimedia.org/wiki/File:Detalo_en_Gyeongbokgung-granito.jpg">Kani</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></footer>
+    </div>
+  </main>
+
+  <dialog aria-label="크게 살펴보기">
+    <button class="close" aria-label="닫기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+    <div class="stage"><div class="track"></div><div class="hint">두 손가락으로 벌리면 더 크게 보여요</div></div>
+    <div class="panel">
+      <div class="words" aria-live="polite"></div>
+      <div class="turn"><button class="prev">이전</button><span class="count"></span><button class="next">다음</button></div>
+    </div>
+  </dialog>
+
+  <script>
+    const SPOTS = [
+      { img: 'rank-stone', alt: '정팔품이라고 새긴 돌', at: '38% 50%', name: '벼슬을 새긴 돌',
+        text: '마당의 돌마다 벼슬의 등급이 새겨져 있어요. 큰 의식 때 신하들은 이 마당에서 왕에게 예를 올렸습니다.' },
+      { img: 'throne', alt: '근정전 안의 왕의 자리', at: '50% 50%', name: '왕이 앉던 자리',
+        text: '건물 안쪽 가운데에 있어요. 뒤에는 해와 달, 다섯 봉우리를 그린 병풍이 있습니다.' },
+      { img: 'monkey', alt: '난간 위의 원숭이 조각', at: '54% 60%', name: '난간 위의 띠 동물',
+        text: '쥐, 토끼, 말, 원숭이가 돌난간에 앉아 근정전을 지켜요. 내 띠도 있는지 찾아보세요.' },
+    ];
+    const MAX = 5;
+    const $ = (s) => document.querySelector(s);
+    const box = $('dialog'), stage = $('.stage'), track = $('.track'), hint = $('.hint');
+
+    $('.spots').innerHTML = SPOTS.map((s) => `<button><img src="img/${s.img}-small.jpg" alt="" style="object-position:${s.at}"><b>${s.name}</b>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5M8.5 6v5M6 8.5h5"/></svg></button>`).join('');
+    track.innerHTML = SPOTS.map((s) => `<div class="slide"><img alt="${s.alt}" draggable="false"></div>`).join('');
+    $('.words').innerHTML = SPOTS.map((s) => `<div><h3>${s.name}</h3><p>${s.text}</p></div>`).join('');
+    const slides = [...track.children], words = [...$('.words').children];
+
+    let now = 0, zoom = 1, x = 0, y = 0;   // x, y: how far the zoomed photo is moved
+    const photo = () => slides[now].firstChild;
+    const load = (i) => { const im = slides[i]?.firstChild; if (im && !im.src) im.src = `img/${SPOTS[i].img}.jpg`; };
+
+    // The photo may fill the whole screen when zoomed, but never leaves a gap at its edges.
+    function limit() {
+      const r = stage.getBoundingClientRect(), im = photo();
+      const fit = Math.min(r.width / (im.naturalWidth || 1), r.height / (im.naturalHeight || 1));
+      const w = im.naturalWidth * fit * zoom / 2, h = im.naturalHeight * fit * zoom / 2;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const hold = (v, half, c, full) => Math.max(Math.min(0, full - c - half), Math.min(Math.max(0, half - c), v));
+      x = hold(x, w, cx, innerWidth); y = hold(y, h, cy, innerHeight);
+    }
+    function paint(smooth) {
+      if (zoom <= 1.02) { zoom = 1; x = y = 0; } else limit();
+      const im = photo();
+      im.classList.toggle('move', !!smooth);
+      im.style.transform = zoom === 1 ? '' : `translate(${x}px, ${y}px) scale(${zoom})`;
+      box.classList.toggle('zoomed', zoom > 1);
+      if (zoom > 1) hint.classList.add('off');
+    }
+    // Keep the point under the fingers in place while the size changes.
+    function zoomAt(next, px, py, smooth) {
+      const r = stage.getBoundingClientRect(), z = Math.max(1, Math.min(MAX, next));
+      const dx = px - r.left - r.width / 2, dy = py - r.top - r.height / 2;
+      x = dx - (dx - x) * z / zoom; y = dy - (dy - y) * z / zoom; zoom = z;
+      paint(smooth);
+    }
+    const slideTo = (drag, smooth) => {
+      track.classList.toggle('move', !!smooth);
+      track.style.transform = `translateX(calc(${-100 * now}% + ${drag}px))`;
+    };
+    function go(i, smooth) {
+      zoom = 1; paint();
+      now = Math.max(0, Math.min(SPOTS.length - 1, i));
+      load(now); load(now + 1); load(now - 1);
+      slides.forEach((s, n) => { s.classList.toggle('now', n === now); s.ariaHidden = n !== now; });
+      words.forEach((w, n) => w.classList.toggle('now', n === now));
+      $('.count').textContent = `${now + 1} / ${SPOTS.length}`;
+      $('.prev').disabled = now === 0; $('.next').disabled = now === SPOTS.length - 1;
+      slideTo(0, smooth);
+      history.replaceState(history.state, '', `#${now + 1}`);
+    }
+
+    // The phone's back button closes the close look and returns to the three photos.
+    function open(i) {
+      history.pushState({ look: true }, '', `#${i + 1}`);
+      box.showModal(); go(i);
+      hint.classList.remove('off'); clearTimeout(open.t); open.t = setTimeout(() => hint.classList.add('off'), 4000);
+    }
+    const close = () => history.back();
+    addEventListener('popstate', () => { if (box.open && !history.state?.look) { zoom = 1; paint(); box.close(); } });
+
+    const fingers = new Map();
+    let start = null, moved = false, pinched = false, lastTap = 0;
+    const mid = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+    const begin = () => {
+      const p = [...fingers.values()][0];
+      start = fingers.size === 2 ? { pinch: true, ...mid(), zoom } : p && { x: p.x, y: p.y, ox: x, oy: y, t: performance.now() };
+    };
+    stage.addEventListener('pointerdown', (e) => {
+      if (fingers.size === 2) return;
+      stage.setPointerCapture(e.pointerId);
+      if (!fingers.size) moved = pinched = false;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (fingers.size === 2) { moved = pinched = true; slideTo(0); }
+      begin();
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!fingers.has(e.pointerId)) return;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (start.pinch) {
+        const m = mid();
+        x += m.x - start.x; y += m.y - start.y;
+        zoomAt(start.zoom * m.d / start.d, m.x, m.y);
+        start.x = m.x; start.y = m.y;
+        return;
+      }
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.hypot(dx, dy) > 8) moved = true;
+      if (!moved) return;
+      if (zoom > 1) { x = start.ox + dx; y = start.oy + dy; paint(); }
+      else if (!pinched) slideTo((now === 0 && dx > 0) || (now === SPOTS.length - 1 && dx < 0) ? dx / 4 : dx);
+    });
+    const end = (e) => {
+      if (!fingers.delete(e.pointerId)) return;
+      if (fingers.size) { begin(); return; }
+      if (pinched) return paint(true);
+      const dx = e.clientX - start.x, quick = Math.abs(dx) > 30 && performance.now() - start.t < 250;
+      if (zoom === 1 && moved) return e.type === 'pointerup' && (Math.abs(dx) > innerWidth / 4 || quick) ? go(now - Math.sign(dx), true) : slideTo(0, true);
+      if (moved || e.type !== 'pointerup') return;
+      // two quick taps: closer, or back to the whole photo
+      if (e.timeStamp - lastTap < 320) { lastTap = 0; zoomAt(zoom > 1 ? 1 : 2.5, e.clientX, e.clientY, true); } else lastTap = e.timeStamp;
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(zoom * Math.exp(-e.deltaY / 300), e.clientX, e.clientY); }, { passive: false });
+    for (const t of ['gesturestart', 'gesturechange']) box.addEventListener(t, (e) => e.preventDefault());
+
+    $('.spots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) open([...b.parentNode.children].indexOf(b)); });
+    $('.close').onclick = close;
+    box.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    $('.prev').onclick = () => go(now - 1, true);
+    $('.next').onclick = () => go(now + 1, true);
+    addEventListener('keydown', (e) => { if (box.open && e.key === 'ArrowLeft') go(now - 1, true); if (box.open && e.key === 'ArrowRight') go(now + 1, true); });
+    addEventListener('resize', () => box.open && paint());
+
+    // A link such as #2 opens that photo, with the three photos behind it.
+    const first = +location.hash.slice(1);
+    if (SPOTS[first - 1]) { history.replaceState(null, '', location.pathname + location.search); open(first - 1); }
+  </script>
+</body>
+</html>
