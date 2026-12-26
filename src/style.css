@@ -318,6 +318,9 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 #card[data-stage="expanded"] #card-photo p { padding: 14px var(--side) 0; }
 #card[data-stage="expanded"] #card-photo button { margin: 8px var(--side) 0; }
 #card[data-stage="expanded"] #card-photo img { aspect-ratio: 16 / 9; max-height: 46dvh; object-fit: cover; object-position: 50% 28%; border-radius: 0; }
+/* With the things to look at: the photo is only there to recognise the building, the story leads. */
+#card[data-looks][data-stage="expanded"] #card-photo img { aspect-ratio: 9 / 4; object-position: 50% 48%; }
+#card[data-looks][data-stage="expanded"] #card-summary { margin-top: 6px; font-size: 18px; font-weight: 650; line-height: 1.6; }
 #card[data-stage="compact"] #card-guide {
   display: grid;
   flex: 0 1 auto;
@@ -360,8 +363,8 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
   line-height: 1.52;
   overflow-wrap: anywhere;
 }
-#card[data-stage="compact"] :is(#card-look, #card-more, #card-photo-credit) { grid-column: 1 / -1; }
-#card[data-stage="compact"]:not([data-dragging]) :is(#card-look, #card-more, #card-photo-credit) { display: none; }
+#card[data-stage="compact"] :is(#card-story, #card-looks, #card-look, #card-more, #card-photo-credit) { grid-column: 1 / -1; }
+#card[data-stage="compact"]:not([data-dragging]) :is(#card-story, #card-looks, #card-look, #card-more, #card-photo-credit) { display: none; }
 /* The line at the foot of a guide. The next place stays quiet: the building the visitor is at comes first.
    Only the building just reached while reading is blue. */
 #card-next { flex: none; padding-bottom: var(--safe-b); border-top: 1px solid var(--line); background: var(--paper); }
@@ -396,6 +399,16 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 #card-photo img { display: block; width: 100%; max-height: 40dvh; object-fit: contain; border-radius: 10px; }
 .card-summary { margin: 12px 0; font-size: 17px; font-weight: 700; line-height: 1.65; word-break: keep-all; }
 #card[data-stage="expanded"] #card-summary { margin: 4px 0 0; line-height: 1.5; }
+.card-story p { margin: 14px 0 0; font-size: 18px; line-height: 1.75; word-break: keep-all; }
+.card-looks { margin: 32px 0 28px; word-break: keep-all; overflow-wrap: anywhere; }
+.card-looks h2 { margin: 0; font-size: 21px; line-height: 1.35; letter-spacing: -.03em; }
+.card-looks section { margin-top: 18px; }
+.card-looks section + section { margin-top: 26px; }
+.card-looks h3 { margin: 0; font-size: 18px; line-height: 1.4; letter-spacing: -.02em; }
+.look-card { display: flex; margin: 8px -4px 0; border-radius: 14px; overflow: hidden; background: #f1f5f6; }
+.look-card span { position: relative; flex: 0 0 35%; }
+.look-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* as tall as the text */
+.look-card p { flex: 1; min-width: 0; margin: 0; padding: 12px 14px 14px; color: #33465a; font-size: 16px; line-height: 1.65; }
 .card-look { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #fff8dc; word-break: keep-all; }
 .card-look h2 { margin: 0; font-size: 16px; line-height: 1.4; }
 .card-look p { margin: 3px 0 0; color: var(--body); font-size: 15px; line-height: 1.55; }

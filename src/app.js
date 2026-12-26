@@ -848,6 +848,38 @@ const buildingName = (id) => {
 const photoUrl = (photo) => new URL(`../${photo.file}`, import.meta.url);
 const externalLink = (href, textContent) => Object.assign(document.createElement('a'), { href, textContent, target: '_blank', rel: 'noopener' });
 
+// One thing to look at: its title, then a card with the photo (added once the catalog is here) and the text.
+function lookItem({ title, text }) {
+  const item = document.createElement('section');
+  const card = Object.assign(document.createElement('div'), { className: 'look-card' });
+  card.append(paragraph(text));
+  item.append(Object.assign(document.createElement('h3'), { textContent: title }), card);
+  return item;
+}
+
+function showLookPhoto(card, photo, alt) {
+  card.querySelector('span')?.remove();
+  const frame = document.createElement('span');
+  const image = Object.assign(new Image(), { alt, loading: 'lazy' }); // not fetched until the guide is opened
+  image.addEventListener('error', () => frame.remove(), { once: true }); // the text then takes the whole card
+  image.src = photoUrl(photo).href;
+  frame.append(image);
+  card.prepend(frame);
+}
+
+// "Photo: A · licence · cropped", or with several photos what each one shows, one credit per source.
+function creditLine(photos) {
+  const sources = new Map();
+  for (const photo of photos) sources.set(photo.page, { photo, labels: [...(sources.get(photo.page)?.labels ?? []), photo.label] });
+  const credits = [...sources.values()].flatMap(({ photo, labels }, i) => [
+    i ? ' / ' : '', photos.length > 1 ? `${labels.join(', ')} ` : '',
+    externalLink(photo.page, photo.author), ' · ', photo.licenseUrl ? externalLink(photo.licenseUrl, photo.license) : photo.license,
+  ]);
+  return [`${copy().photo}: `, ...credits, ` · ${copy().cropped}`];
+}
+
+// Two forms. With `looks`: one page that only scrolls (photo, what happened here, the things to look at).
+// Buildings still waiting for that text: one sentence, one thing to look for, and the rest folded.
 function renderGuide(id) {
   // A building whose text is not written yet still opens, and says so.
   const entry = (language === 'en' ? state.englishGuide : state.buildingGuide)[id] ?? { summary: copy().guideSoon, paragraphs: [] };
@@ -857,8 +889,13 @@ function renderGuide(id) {
   credit.replaceChildren();
   credit.hidden = true;
   photoContainer.replaceChildren(figure);
+  const looks = entry.looks ?? [];
+  $('#card').toggleAttribute('data-looks', looks.length > 0);
+  $('#card-story').hidden = $('#card-looks').hidden = !looks.length;
+  $('#card-story').replaceChildren(...(looks.length ? entry.paragraphs.map(paragraph) : []));
+  $('#card-looks-list').replaceChildren(...looks.map(lookItem));
   const retryPhoto = () => {
-    credit.hidden = true;
+    credit.hidden = !looks.length; // the other photos may still be there
     const retry = Object.assign(document.createElement('button'), {
       className: 'secondary', type: 'button', textContent: copy().retryPhoto,
     });
@@ -875,7 +912,9 @@ function renderGuide(id) {
       if (photoContainer.firstElementChild !== figure) return;
       retryPhoto();
     }, { once: true });
-    credit.replaceChildren(`${copy().photo}: `, externalLink(photo.page, photo.author), ' · ', photo.licenseUrl ? externalLink(photo.licenseUrl, photo.license) : photo.license, ` · ${copy().cropped}`);
+    const lookPhotos = looks.length ? photo.looks ?? [] : [];
+    lookPhotos.forEach((look, i) => showLookPhoto($('#card-looks-list').children[i].querySelector('.look-card'), look, looks[i].alt));
+    credit.replaceChildren(...creditLine([{ ...photo, label: buildingName(id) }, ...lookPhotos.map((look, i) => ({ ...look, label: looks[i].title }))]));
     credit.hidden = false;
     const url = photoUrl(photo);
     if (retry) url.searchParams.set('retry', Date.now());
@@ -893,7 +932,7 @@ function renderGuide(id) {
   $('#card-look').hidden = !entry.look;
   $('#card-look-title').textContent = entry.look?.title ?? '';
   $('#card-look-text').textContent = entry.look?.text ?? '';
-  $('#card-more').hidden = !entry.paragraphs.length;
+  $('#card-more').hidden = looks.length > 0 || !entry.paragraphs.length;
   $('#card-more').open = false;
   $('#card-body').replaceChildren(...entry.paragraphs.map(paragraph));
 }
