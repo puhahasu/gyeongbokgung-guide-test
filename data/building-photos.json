@@ -60,7 +60,23 @@
   "license": "KOGL Type 1",
   "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
   "page": "https://commons.wikimedia.org/wiki/File:경복궁_근정문_및_행각_근정문_전경.jpg",
-  "title": "File:경복궁 근정문 및 행각 근정문 전경.jpg"
+  "title": "File:경복궁 근정문 및 행각 근정문 전경.jpg",
+  "looks": [
+   {
+    "file": "assets/buildings/geunjeongmun-door.jpg",
+    "author": "hyku",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Geunjeongmun.jpg"
+   },
+   {
+    "file": "assets/buildings/geunjeongmun-steps.jpg",
+    "author": "Cultural Heritage Administration",
+    "license": "KOGL Type 1",
+    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+    "page": "https://commons.wikimedia.org/wiki/File:경복궁_근정문_및_행각_전면_계단.jpg"
+   }
+  ]
  },
  "sajeongjeon": {
   "file": "assets/buildings/sajeongjeon.jpg",

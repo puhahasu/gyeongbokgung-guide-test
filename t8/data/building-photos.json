@@ -1,0 +1,89 @@
+{
+ "geunjeongjeon": {
+  "file": "assets/buildings/geunjeongjeon.jpg",
+  "author": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",
+  "title": "File:Front view of the Imperial Throne Hall Geunjeongjeon at Gyeongbokgung Palace with blue sky in Seoul.jpg",
+  "looks": [
+   {
+    "file": "assets/buildings/geunjeongjeon-path.jpg",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg"
+   },
+   {
+    "file": "assets/buildings/geunjeongjeon-row.jpg",
+    "author": "hyolee2",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Geunjeongjeon11.JPG"
+   },
+   {
+    "file": "assets/buildings/geunjeongjeon-throne.jpg",
+    "author": "Spike",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seoul_Throne_in_Geunjeongjeon_01.jpg"
+   }
+  ]
+ },
+ "gwanghwamun": {
+  "file": "assets/buildings/gwanghwamun.jpg",
+  "author": "YellowTurtle9",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_Woldae(20240413)_1.jpg",
+  "title": "File:Gwanghwamun Woldae(20240413) 1.jpg"
+ },
+ "gyeonghoeru": {
+  "file": "assets/buildings/gyeonghoeru.jpg",
+  "author": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg",
+  "title": "File:Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul.jpg"
+ },
+ "heungnyemun": {
+  "file": "assets/buildings/heungnyemun.jpg",
+  "author": "De-Shao Liu (Terry850324)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Heungnyemun_2018-09-05.jpg",
+  "title": "File:Heungnyemun 2018-09-05.jpg"
+ },
+ "geunjeongmun": {
+  "file": "assets/buildings/geunjeongmun.jpg",
+  "author": "Cultural Heritage Administration",
+  "license": "KOGL Type 1",
+  "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+  "page": "https://commons.wikimedia.org/wiki/File:경복궁_근정문_및_행각_근정문_전경.jpg",
+  "title": "File:경복궁 근정문 및 행각 근정문 전경.jpg",
+  "looks": [
+   {
+    "file": "assets/buildings/geunjeongmun-door.jpg",
+    "author": "hyku",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Geunjeongmun.jpg"
+   },
+   {
+    "file": "assets/buildings/geunjeongmun-steps.jpg",
+    "author": "Cultural Heritage Administration",
+    "license": "KOGL Type 1",
+    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+    "page": "https://commons.wikimedia.org/wiki/File:경복궁_근정문_및_행각_전면_계단.jpg"
+   }
+  ]
+ },
+ "sajeongjeon": {
+  "file": "assets/buildings/sajeongjeon.jpg",
+  "author": "Cultural Heritage Administration",
+  "license": "KOGL Type 1",
+  "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+  "page": "https://commons.wikimedia.org/wiki/File:경복궁_사정전_전경.jpg",
+  "title": "File:경복궁 사정전 전경.jpg"
+ }
+}

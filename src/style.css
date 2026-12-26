@@ -281,7 +281,7 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
   overflow: hidden;
 }
 #card::backdrop { background: transparent; }
-#card[data-stage="expanded"]:has(#card-grip[hidden]) { padding-top: calc(30px + var(--safe-t)); }
+#card[data-stage="expanded"]:has(#card-grip[hidden]) { padding-top: calc(48px + var(--safe-t)); }
 .building-panel-close {
   position: absolute;
   z-index: 1;
@@ -298,7 +298,8 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
   -webkit-tap-highlight-color: transparent;
 }
 :is(#card, #palace-story)[data-stage="expanded"] .building-panel-close { top: calc(25px + var(--safe-t)); }
-#card[data-stage="expanded"] .building-panel-close { top: calc(40px + var(--safe-t)); right: 10px; border-radius: 50%; background: #fffffff0; color: var(--ink); } /* over the photo */
+#card[data-stage="expanded"] .building-panel-close { top: calc(2px + var(--safe-t)); right: 6px; color: var(--ink); } /* in the strip above the photo and text, never over them */
+#card[data-stage="expanded"] .sheet-grip { height: 48px; }
 :is(#card, #palace-story)[data-stage="compact"] .building-panel-close { display: none; } /* bottom panels only fold, never close */
 #palace-story[data-stage="compact"] #palace-story-title { margin-right: 0; }
 #card[open][data-stage="compact"] {
@@ -365,8 +366,8 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 }
 #card[data-stage="compact"] :is(#card-story, #card-looks, #card-look, #card-more, #card-photo-credit) { grid-column: 1 / -1; }
 #card[data-stage="compact"]:not([data-dragging]) :is(#card-story, #card-looks, #card-look, #card-more, #card-photo-credit) { display: none; }
-/* The line at the foot of a guide. The next place stays quiet: the building the visitor is at comes first.
-   Only the building just reached while reading is blue. */
+/* The line at the foot of a guide: blue for the building just reached while reading. The next place (off, see
+   OFFER_NEXT in next.js) stays quiet: the building the visitor is at comes first. */
 #card-next { flex: none; padding-bottom: var(--safe-b); border-top: 1px solid var(--line); background: var(--paper); }
 #card-next button {
   display: flex; align-items: center; gap: 10px;

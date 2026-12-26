@@ -2,6 +2,10 @@
 // `way` leads there from the stop before it (metres, x east, y north) and `minutes` is that walk, an estimate
 // from the map (about 60 m a minute) that nobody has walked yet.
 
+// Off since 2026-12-26: a guide no longer names the next place, so the building the visitor is at stays the only subject.
+// True brings the line at the foot of the guides and the drawn way back.
+export const OFFER_NEXT = false;
+
 const MUST_SEE = ['gwanghwamun', 'geunjeongjeon', 'gyeonghoeru'];
 export const STOPS = [
   { id: 'gwanghwamun', way: [[-7, -426]], minutes: 0 },

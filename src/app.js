@@ -11,7 +11,7 @@ import { withZones } from './zones.js';
 import { REGION_DEFAULTS, buildRegions } from './regions.js';
 import { createStorySheet } from './story-sheet.js';
 import { languageCopy, locationCopy } from './copy.js';
-import { nextStop } from './next.js';
+import { OFFER_NEXT, nextStop } from './next.js';
 import { SCENES, START, pointAlong } from './walk.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -180,11 +180,16 @@ function playScene(scene) {
   markScene(scene);
 }
 
-// Straight to the end of the drawn way, where the guide opens at once.
+// Straight to the end of the drawn way, or to a building tapped on the map, where the guide opens at once.
 function arriveAtGoal() {
   state.sim.point = goal.way.at(-1);
   dwell = createDwell(0);
   refresh();
+}
+
+function arriveAt(id) {
+  dwell = createDwell(0);
+  stepInto(id);
 }
 
 function walkRestart() {
@@ -384,7 +389,7 @@ function renderMapSheet(obs) {
     main = buildingName(selectedBuilding);
     const going = goal?.id === selectedBuilding;
     sub = going ? copy().onTheWay.replace('{walk}', walkText(goal.minutes)) : copy().nearby;
-    if (walking && going) action = { label: copy().tryHere, run: arriveAtGoal };
+    if (walking) action = { label: copy().tryHere, run: going ? arriveAtGoal : () => arriveAt(selectedBuilding) };
     if (preview && state.mode === 'sim') action = { label: copy().tryHere, run: () => stepInto(selectedBuilding) };
   } else if (state.gps.denied && state.mode === 'gps') {
     main = copy().denied;
@@ -448,8 +453,8 @@ function refresh() {
 }
 
 // The full text covers the map, so its guide never changes under the reader. When they have walked on to
-// another building meanwhile (the same wait as for opening one), the line under the guide says so instead of
-// naming the next place; tapping it goes there. Walking back brings the next place back.
+// another building meanwhile (the same wait as for opening one), a line under the guide says so; tapping it
+// goes there. Walking back takes the line away.
 let arrival = null; // { key, obs, p, aimed } of the building reached while reading
 const arrivalDwell = createDwell(AREA_DEFAULTS.dwellMs);
 
@@ -468,10 +473,10 @@ function setArrival(next) {
 
 const walkText = (minutes) => copy().walk.replace('{n}', minutes);
 
-// The one line at the foot of a guide: the building just reached while reading, else the next place to see,
-// else (after the last one) the way back to the map. A building off the suggested route shows none.
+// The one line at the foot of a guide: the building just reached while reading. With OFFER_NEXT also the next place
+// to see, and after the last one the way back to the map (none for a building off the suggested route).
 function renderNext() {
-  const stop = activeGuide ? nextStop(activeGuide, openedKeys()) : undefined;
+  const stop = OFFER_NEXT && activeGuide ? nextStop(activeGuide, openedKeys()) : undefined;
   const line = arrival ? { id: arrival.key, small: copy().arrivedAction, big: copy().arrived.replace('{name}', buildingName(arrival.key)), run: goToArrival }
     : stop ? { id: stop.id, small: copy().nextPlace.replace('{walk}', walkText(stop.minutes)), big: buildingName(stop.id), run: () => goToNext(stop) }
       : stop === null ? { small: copy().lastPlace, big: copy().lastAction, run: () => goToNext(null) } : null;
