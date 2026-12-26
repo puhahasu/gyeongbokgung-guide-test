@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>근정전 상세 화면 시안 6 (가, 나 비교)</title>
+  <!-- Order: a photo to recognise the hall, its story, then three things to look at. Scrolling only; the story leads. Two ways to group the things to look at: 가 = one card each, 나 = one panel for all three. The bar at the top is only for comparing. -->
+  <style>
+    :root { --ink: #17283a; --body: #33465a; --muted: #526478; --line: #dce4e8; --soft: #f1f5f6; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.7 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    main { max-width: 480px; margin: 0 auto; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+    img { display: block; width: 100%; object-fit: cover; }
+    h1, h2, h3, p { margin: 0; }
+    .hall { aspect-ratio: 9 / 4; }
+    .story, footer { padding: 0 20px; }
+    .look { padding: 0 16px; scroll-margin-top: 78px; }
+    h1 { margin-top: 14px; font-size: 28px; line-height: 1.3; letter-spacing: -.04em; }
+    .story p { margin-top: 14px; font-size: 18px; line-height: 1.75; }
+    .story .lead { margin-top: 6px; font-weight: 650; line-height: 1.6; }
+    .look { margin-top: 32px; }
+    h2 { padding: 0 4px; font-size: 21px; line-height: 1.35; letter-spacing: -.03em; }
+    section { display: grid; }
+    section img { border-radius: 10px; }
+    /* 가: each photo, title and text in one card; the photo fills the card's left side */
+    .ga section { grid-template-columns: 35% 1fr; margin-top: 14px; border-radius: 14px; overflow: hidden; background: var(--soft); }
+    .ga section > picture { position: relative; }
+    .ga section img { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+    .ga section > div { padding: 14px 14px 16px; }
+    /* 나: all three in one panel, split by thin lines */
+    .na .items { margin-top: 14px; padding: 0 14px; border-radius: 14px; background: var(--soft); }
+    .na section { grid-template-columns: 34% 1fr; column-gap: 14px; align-items: start; padding: 16px 0; }
+    .na section + section { border-top: 1px solid var(--line); }
+    .na section img { margin-top: 3px; aspect-ratio: 1; }
+    .compare { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; padding: 8px 16px; background: #17283a; }
+    .compare button { flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: #33465a; color: #fff; font: inherit; font-size: 15px; }
+    .compare button[aria-pressed=true] { background: #fff; color: var(--ink); font-weight: 650; }
+    h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.02em; }
+    section p { margin-top: 4px; color: var(--body); font-size: 16px; line-height: 1.65; }
+    footer { margin-top: 36px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body class="ga">
+  <div class="compare" role="group" aria-label="묶는 방법 비교">
+    <button type="button" data-v="ga" aria-pressed="true">가. 하나씩 묶기</button>
+    <button type="button" data-v="na" aria-pressed="false">나. 셋을 한 묶음</button>
+  </div>
+  <main>
+    <img class="hall" src="img/hall.jpg" alt="근정전 정면">
+    <div class="story">
+      <h1>근정전</h1>
+      <p class="lead">나라의 큰 의식을 치르던 곳이에요. 왕위에 오르는 의식도 이곳에서 여러 번 열렸습니다.</p>
+      <p>1418년, 훗날 한글을 만든 세종이 스물한 살에 이곳에서 왕위에 올랐어요. 붉은 예복을 입은 세종이 근정전에 나오자, 마당에 줄지어 선 신하들이 축하를 올렸습니다.</p>
+      <p>그때의 건물은 전쟁 때 불탔고, 지금의 근정전은 1867년에 다시 지은 거예요.</p>
+    </div>
+
+    <div class="look" id="look">
+      <h2>눈여겨볼 것</h2>
+      <div class="items">
+      <section>
+        <picture><img data-ga="img/path-tall.jpg" data-na="img/path.jpg" src="img/path-tall.jpg" alt="마당 가운데로 난 왕의 길"></picture>
+        <div>
+          <h3>왕의 길</h3>
+          <p>마당 가운데 조금 높은 길은 왕만을 위한 길, 어도예요. 신하들은 양옆 길로 다녔습니다. 이 길을 함부로 걸으면 매 100대를 맞는 벌이 법에 있었어요.</p>
+        </div>
+      </section>
+      <section>
+        <picture><img data-ga="img/row-tall.jpg" data-na="img/row.jpg" src="img/row-tall.jpg" alt="벼슬의 등급을 새긴 돌기둥이 근정전 쪽으로 줄지어 선 모습"></picture>
+        <div>
+          <h3>신하들의 자리</h3>
+          <p>왕의 길 양옆에 줄지어 선 작은 돌기둥은 신하들이 설 자리예요. 기둥마다 벼슬의 등급이 새겨져 있어요. 벼슬이 높을수록 왕과 가까웠으니, 서 있는 자리만 봐도 누가 높은 사람인지 알 수 있었습니다.</p>
+        </div>
+      </section>
+      <section>
+        <picture><img data-ga="img/throne-tall.jpg" data-na="img/throne.jpg" src="img/throne-tall.jpg" alt="왕이 앉던 자리와 뒤에 놓인 병풍"></picture>
+        <div>
+          <h3>왕의 자리</h3>
+          <p>건물 안 높은 자리가 왕이 앉던 곳이에요. 뒤에는 해와 달, 다섯 산을 그린 병풍이 있습니다. 조선 후기에는 왕의 자리 뒤에 이 그림을 두었어요. 그래서 이 그림만 봐도 왕의 자리인 줄 알 수 있었습니다.</p>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <footer>사진(필요한 부분만 잘라 썼어요): 건물과 왕의 길 <a href="https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg">Basile Morin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · 신하들의 자리 <a href="https://commons.wikimedia.org/wiki/File:Geunjeongjeon11.JPG">hyolee2</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · 왕의 자리 <a href="https://commons.wikimedia.org/wiki/File:Seoul_Throne_in_Geunjeongjeon_01.jpg">Spike</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></footer>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('.compare button');
+    for (const button of buttons) button.onclick = () => {
+      const view = button.dataset.v;
+      document.body.className = view;
+      for (const other of buttons) other.setAttribute('aria-pressed', other === button);
+      for (const image of document.querySelectorAll('section img')) image.src = image.dataset[view];
+    };
+  </script>
+</body>
+</html>
