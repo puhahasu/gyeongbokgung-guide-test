@@ -4,10 +4,9 @@
 export const languageCopy = {
   ko: {
     brand: '경복궁 쉬운 안내', map: '경복궁 지도', locate: '내 위치', headingUp: '내가 보는 방향을 지도 위쪽으로',
-    locationIntro: '건물에 가까워지면 이야기가 화면에 나타나요. 한 번 열린 이야기는 지도에서 다시 눌러 읽을 수 있어요.',
     mapOnly: '지도만 보기',
     settings: '체험 설정',
-    languageFlag: '🇰🇷', languageName: '한국어', nearby: '가까이 가면 사진과 설명을 볼 수 있어요.',
+    languageFlag: '🇰🇷', languageName: '한국어',
     photo: '사진', loadingPhoto: '사진을 불러오는 중이에요.', noPhoto: '사진을 불러오지 못했어요.', retryPhoto: '사진 다시 불러오기',
     photoSoon: '사진은 준비하고 있어요.', guideSoon: '이 건물의 안내는 준비하고 있어요.',
     denied: '위치를 허용하면 내 위치와 가까운 건물 안내를 볼 수 있어요.',
@@ -25,13 +24,16 @@ export const languageCopy = {
     arrived: '{name}에 도착했어요', arrivedAction: '안내 보기',
     nextPlace: '다음 장소 · {walk}', walk: '걸어서 약\u00a0{n}분', onTheWay: '{walk}이에요. 도착하면 안내가 저절로 열려요.',
     lastPlace: '추천 장소는 여기까지예요', lastAction: '지도에서 더 둘러보기',
+    stampNote: '직접 가면 도장이 찍혀요', stampNoteNoLocation: '위치를 켜고 가면 도장이 찍혀요', stampGot: '{name} 도장을 받았어요',
+    stampsDone: '여섯 곳을 모두 다녀왔어요', openCertificate: '인증서 보기', keepExploring: '계속 둘러보기',
+    certificate: '경복궁 탐방 인증서', certificateFrom: '경복궁 쉬운 안내가 드리는 기념 인증서예요',
+    saveImage: '이미지로 저장', sendImage: '보내기', close: '닫기', certificateError: '인증서를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.',
   },
   en: {
     brand: 'Gyeongbokgung Easy Guide', map: 'Gyeongbokgung Palace map', locate: 'My location', headingUp: 'Turn the map to the way I face',
-    locationIntro: 'A story appears when you get close to a building. You can tap it on the map to read it again.',
     mapOnly: 'View map only',
     settings: 'Preview settings',
-    languageFlag: '🇬🇧', languageName: 'English', nearby: 'Get closer to see photos and read the guide.',
+    languageFlag: '🇬🇧', languageName: 'English',
     photo: 'Photo', loadingPhoto: 'Loading photo…', noPhoto: 'The photo could not be loaded.', retryPhoto: 'Reload photo',
     photoSoon: 'A photo is on its way.', guideSoon: 'The guide to this building is on its way.',
     denied: 'Allow location access to see where you are and get guides to nearby buildings.',
@@ -49,19 +51,23 @@ export const languageCopy = {
     arrived: 'You’ve reached {name}', arrivedAction: 'See guide',
     nextPlace: 'Next · {walk}', walk: 'About {n} min walk', onTheWay: '{walk}. The guide opens when you arrive.',
     lastPlace: 'That’s the last of our picks', lastAction: 'Explore more on the map',
+    stampNote: 'Go there in person to get its stamp', stampNoteNoLocation: 'Turn on location and go there to get its stamp', stampGot: 'You got the {name} stamp',
+    stampsDone: 'You’ve been to all six places', openCertificate: 'See the certificate', keepExploring: 'Keep exploring',
+    certificate: 'Gyeongbokgung Palace\nCertificate of Visit', certificateFrom: 'A keepsake from Gyeongbokgung Easy Guide',
+    saveImage: 'Save image', sendImage: 'Share', close: 'Close', certificateError: 'The certificate could not be made. Try again in a moment.',
   },
 };
 
 // The location prompt: [title, message, button] per stage.
 export const locationCopy = {
   ko: {
-    intro: ['발길 가는 대로 둘러보세요', '가까이 있는 건물의 이야기를 보여드리기 위해 현재 위치가 필요해요.', '시작하기'],
+    intro: ['조선의 왕이 살며\n나라를 다스리던 궁궐', '건물에 다가가면 이야기가 열리고 도장이 찍혀요.\n그래서 위치가 필요해요.', '시작하기'],
     pending: ['현재 위치를 확인하고 있어요', '잠시만 기다려 주세요.'],
     failed: ['현재 위치를 찾지 못했어요', '하늘이 트인 곳에서 다시 시도해 보세요.', '위치 다시 확인하기'],
     denied: ['위치 사용이 꺼져 있어요', '브라우저의 사이트 설정에서 위치를 허용한 뒤 다시 시도해 주세요.', '위치 다시 확인하기'],
   },
   en: {
-    intro: ['Explore at your own pace', 'Use your current location to see stories about nearby buildings.', 'Start'],
+    intro: ['The palace where Joseon’s kings\nlived and ruled', 'Walk up to a building to open its story and get its stamp.\nThat is why we need your location.', 'Start'],
     pending: ['Finding your location', 'This may take a moment.'],
     failed: ['We couldn’t find your location', 'Try again somewhere with a clearer view of the sky.', 'Try again'],
     denied: ['Location access is off', 'Allow location access in your browser’s site settings, then try again.', 'Try again'],

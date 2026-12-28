@@ -6,6 +6,7 @@
   --muted: #526478;
   --line: #dce4e8;
   --danger: #ad2833;
+  --stamp: #b3392b;
   --gutter: 20px;
   --nav-height: 64px;
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -154,6 +155,11 @@ button:disabled { opacity: .45; cursor: default; }
 .building-art-color.leaflet-interactive { opacity: 0 !important; pointer-events: none !important; }
 .building-art-color.leaflet-interactive.visited { opacity: 1 !important; }
 .building-art.selected { filter: drop-shadow(0 0 1px var(--brand)) drop-shadow(0 0 2px var(--brand)) drop-shadow(0 0 2px var(--brand)); }
+/* The six buildings with a stamp stand out: the ground is a little paler, their sketches darker, the others' fainter. */
+.map-ground { opacity: .7 !important; }
+.building-art-sketch { opacity: .45 !important; }
+.building-art-sketch.main { opacity: 1 !important; filter: brightness(.8) contrast(1.25); }
+.building-art-sketch.main.selected { filter: brightness(.8) contrast(1.25) drop-shadow(0 0 1px var(--brand)) drop-shadow(0 0 2px var(--brand)) drop-shadow(0 0 2px var(--brand)); }
 @media (prefers-reduced-motion: reduce) { .building-art { transition: none; } }
 #map .leaflet-bottom { bottom: max(calc(var(--sheet-height, 0px) + var(--entry-height, 0px) + var(--story-inset, 0px) + var(--building-inset, 0px)), var(--safe-b)); }
 #map .leaflet-control-attribution {
@@ -211,11 +217,19 @@ button:disabled { opacity: .45; cursor: default; }
   border-radius: 5px;
   background: transparent;
   white-space: nowrap;
-  font: 700 12px/1.55 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-  color: #253831;
+  font: 500 11px/1.55 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  color: #68756d;
   text-shadow: 0 0 2px #f3f4f0, 0 0 3px #f3f4f0, 0 0 4px #f3f4f0;
 }
+/* The mark before the name: a dashed circle until the visit, then a red one. */
+.building-label.main { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.building-label.main::before { content: ''; flex: none; width: 13px; height: 13px; border: 1.6px dashed #93a0a9; border-radius: 50%; background: #fffc; }
+.building-label.main.visited::before { border: 0; background: var(--stamp); }
 .building-label.selected { background: var(--brand); color: #fff; text-shadow: none; }
+.building-label.main.selected::before { border-color: #fff; background: transparent; }
+.building-label.main.visited.selected::before { background: #fff; }
+.map-badge { width: 74px; height: 74px; margin: 0 12px 12px 0; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px #0005; overflow: hidden; }
+.map-badge img { display: block; width: 100%; height: 100%; border-radius: 50%; }
 .sheet {
   position: fixed;
   inset: auto 0 var(--story-inset, 0px);
@@ -239,9 +253,9 @@ button:disabled { opacity: .45; cursor: default; }
 .building-preview #preview-sub { margin-top: 8px; }
 .building-preview #preview-close { top: 9px; }
 #location-entry { padding-bottom: max(8px, var(--safe-b)); }
-#location-entry h2 { margin: 0 0 7px; font-size: 20px; line-height: 1.3; word-break: keep-all; }
+#location-entry h2 { margin: 0 0 7px; font-size: 22px; line-height: 1.35; letter-spacing: -.03em; white-space: pre-line; word-break: keep-all; }
 #location-entry p { margin: 0; color: var(--body); font-size: 14px; word-break: keep-all; }
-#location-entry-message { padding: 9px 0 12px; }
+#location-entry-message { padding: 9px 0 12px; white-space: pre-line; }
 #location-entry .primary { min-height: 48px; }
 #location-entry-map-only { display: block; min-height: 44px; margin: auto; border: 0; color: var(--brand); font-size: 14px; }
 .primary, .danger, .secondary {
@@ -368,6 +382,16 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 #card[data-stage="compact"]:not([data-dragging]) :is(#card-story, #card-looks, #card-look, #card-more, #card-photo-credit) { display: none; }
 /* The line at the foot of a guide: blue for the building just reached while reading. The next place (off, see
    OFFER_NEXT in next.js) stays quiet: the building the visitor is at comes first. */
+/* A visited building's small stamp hangs over the corner of its photo while the guide rests over the map. */
+#card-photo { position: relative; }
+.card-stamp { position: absolute; right: -18px; bottom: -20px; width: 58px; transform: rotate(-6deg); filter: drop-shadow(0 2px 5px #0003); }
+#card[data-stage] #card-photo .card-stamp { width: 58px; aspect-ratio: 1; border-radius: 50%; } /* over the photo's own rules */
+#card[data-stage="expanded"] .card-stamp, #card[data-stage="expanded"] .stamp-note { display: none; }
+#card[data-stage="compact"][data-stamped] #card-guide { padding-bottom: 20px; }
+#card[data-stage="compact"][data-stamped] .sheet-grip { margin-top: -20px; }
+#card[data-stage="compact"]:not([data-stamped]) #card-photo { grid-row: 2 / span 2; }
+.stamp-note { grid-column: 1; display: flex; align-items: center; gap: 8px; margin: 0; color: #5d6e80; font-size: 14px; line-height: 1.4; word-break: keep-all; }
+.stamp-note::before { content: ''; flex: none; width: 22px; height: 22px; border: 1.6px dashed #b3bec5; border-radius: 50%; }
 #card-next { flex: none; padding-bottom: var(--safe-b); border-top: 1px solid var(--line); background: var(--paper); }
 #card-next button {
   display: flex; align-items: center; gap: 10px;
@@ -520,3 +544,31 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 .walk-bar button { flex: 1; min-height: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: #fff; color: #1657c6; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .walk-bar button[aria-pressed="true"] { background: #1657c6; color: #fff; }
 .walk-bar button:last-child { flex: 1.3; background: #34465d; color: #fff; font-size: 13px; }
+
+/* ---- stamps ---- */
+.stamp { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #fffdf8; }
+.stamp-row, .stamp-grid { display: grid; margin: 0; padding: 0; list-style: none; }
+.stamp-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: 420px; padding: 7px 0 3px; }
+.stamp-slot { display: grid; place-items: center; container-type: inline-size; aspect-ratio: 1; border: 1.6px dashed #b3bec5; border-radius: 50%; color: #74828c; }
+.stamp-slot { font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+html[lang="en"] .stamp-slot { font-size: 0; } /* English names do not fit a circle this small; they are on the map */
+/* The stamp comes down in the middle of the screen (stamp-screens.js moves it). */
+.stamp-moment { position: fixed; z-index: 4000; inset: 0; display: grid; place-items: center; background: #f8f3e6e6; }
+.stamp-moment img { width: min(300px, 78vw); aspect-ratio: 1; border-radius: 50%; background: #fffdf8; transform: rotate(-6deg); box-shadow: 0 10px 22px #7a1f1433; will-change: transform; }
+.stamp-screen[open] {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto;
+  padding: calc(16px + var(--safe-t)) 22px calc(16px + var(--safe-b)); background: #f8f3e6f2;
+}
+.stamp-screen::backdrop { background: transparent; }
+.stamp-screen > * { flex: none; }
+#stamps-done h2 { font-size: 23px; line-height: 1.4; letter-spacing: -.03em; text-align: center; word-break: keep-all; }
+#stamps-done h2:focus { outline: none; }
+.stamp-grid { grid-template-columns: repeat(3, minmax(0, 104px)); justify-content: center; gap: 14px; width: 100%; margin: 26px 0; }
+#stamps-done .primary { width: 260px; min-height: 50px; }
+.text-btn { min-height: 48px; margin-top: 8px; padding: 0 20px; border: 0; background: none; color: #4b5f70; font-size: 15px; font-weight: 600; }
+.certificate[open] { justify-content: flex-start; background: #22303c; }
+#certificate-close { align-self: flex-end; width: 44px; height: 44px; margin: -6px -12px 0 0; padding: 0; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; }
+#certificate-picture { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 150px); border-radius: 6px; box-shadow: 0 8px 26px #0006; }
+.certificate-actions { display: flex; gap: 10px; width: min(331px, 100%); margin-top: 16px; }
+.certificate-actions > * { flex: 1; display: grid; place-items: center; min-height: 50px; text-decoration: none; }

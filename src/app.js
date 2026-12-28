@@ -13,12 +13,13 @@ import { createStorySheet } from './story-sheet.js';
 import { languageCopy, locationCopy } from './copy.js';
 import { OFFER_NEXT, nextStop } from './next.js';
 import { SCENES, START, pointAlong } from './walk.js';
+import { STAMPS, allStamped, completedAt, shortName, stampArt } from './stamps.js';
+import { drawCertificate, playStamp, preloadStamps, stampSlots } from './stamp-screens.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
 const preview = params.get('preview') === '1';
 const walking = !preview && params.get('walk') === '1'; // the virtual visit (src/walk.js); it keeps no records
-const fieldTest = !preview && !walking && params.get('field') === '1';
 // index.html decides the language before any module loads (saved choice, else the browser's).
 let language = Object.hasOwn(languageCopy, document.documentElement.lang) ? document.documentElement.lang : 'ko';
 const copy = () => languageCopy[language];
@@ -89,6 +90,7 @@ const guideSheet = createStorySheet($('#card'), {
 const view = createMapView($('#map'), {
   onMapClick: tapMap,
   onBuildingClick: selectBuilding,
+  onBadge: () => showCertificate(),
   onLocate() {
     const obs = observe();
     if (obs) return view.panTo(obs.point, undefined, storySheet.inset() + guideSheet.inset());
@@ -125,7 +127,8 @@ function selectBuilding(id, point) {
   if (locationEntry) showLocationEntry(null);
   if (storySheet.stage() === 'compact') storySheet.close();
   if (goal && id !== goal.id) setGoal(null);
-  if (openedKeys().has(id)) return showGuide(id);
+  // Every written guide can be read from anywhere; only its stamp waits for a visit (openBuilding).
+  if (openedKeys().has(id) || (hasGuide(id) && id !== goal?.id)) return showGuide(id);
   if (activeGuide) closeGuide();
   selectedBuilding = id;
   view.select(id);
@@ -160,7 +163,7 @@ function playScene(scene) {
     refresh();
   };
   clearScene();
-  state.visits = opened.map((id) => ({ id: makeId(), kind: 'open', mode: state.mode, placement: structuredClone(state.placement), buildingId: id, placeId: id }));
+  state.visits = opened.map((id) => ({ id: makeId(), kind: 'open', at: new Date().toISOString(), mode: state.mode, placement: structuredClone(state.placement), buildingId: id, placeId: id }));
   state.sim.point = path[0];
   if (locationEntry) leaveLocationEntry();
   dwell = createDwell(AREA_DEFAULTS.dwellMs);
@@ -363,12 +366,9 @@ function judgeBoth(obs, { preview = false } = {}) {
 const currentTest = () => testContext({ mode: state.mode === 'map' ? 'gps' : state.mode, placement: state.placement, blind: false }, state.area.anchor);
 const currentOpenings = () => state.visits.filter((v) => v.kind === 'open' && testContext(v, state.area.anchor) === currentTest());
 const visitedBuilding = (v) => state.buildings.some((b) => b.id === v.buildingId) ? v.buildingId : null;
-function openedKeys() {
-  const opened = new Set(currentOpenings().map(visitedBuilding).filter(Boolean));
-  // The field QR is handed out inside the gate, so its guide is available without a GPS reading.
-  if (fieldTest) opened.add('gwanghwamun');
-  return opened;
-}
+// The buildings the visitor has stood at. Reading a guide from afar adds nothing here.
+const openedKeys = () => new Set(currentOpenings().map(visitedBuilding).filter(Boolean));
+const hasGuide = (id) => Object.hasOwn(state.buildingGuide, id);
 
 let previewAction = null;
 
@@ -385,7 +385,7 @@ function renderMapSheet(obs) {
   if (buildingSelected) {
     main = buildingName(selectedBuilding);
     const going = goal?.id === selectedBuilding;
-    sub = going ? copy().onTheWay.replace('{walk}', walkText(goal.minutes)) : copy().nearby;
+    sub = going ? copy().onTheWay.replace('{walk}', walkText(goal.minutes)) : copy().guideSoon;
     if (walking) action = { label: copy().tryHere, run: going ? arriveAtGoal : () => arriveAt(selectedBuilding) };
     if (preview && state.mode === 'sim') action = { label: copy().tryHere, run: () => stepInto(selectedBuilding) };
   } else if (state.gps.denied && state.mode === 'gps') {
@@ -435,6 +435,8 @@ function refresh() {
   noticeArrival(current, obs, p, aimed);
   const opened = openedKeys();
   view.setVisited(opened);
+  view.setBadge(allStamped(opened) && !stamping); // after the sixth stamp has come down
+  renderCardStamp(opened);
   view.setPosition(obs && { point: obs.point });
   const heading = freshHeading();
   view.setOrientation({ available: !!heading, headingUp: state.headingUp, bearing: heading?.value });
@@ -658,17 +660,21 @@ function showLocationEntry(stage) {
   if (!stage) return;
   const [title, message, action] = locationCopy[language][stage];
   $('#location-entry-title').textContent = title;
-  $('#location-entry-message').textContent = walking ? '지금은 가상 체험이에요. 위쪽 숫자를 누르면 관람 장면이 바로 나와요.' : message;
-  $('#location-entry-intro').hidden = stage !== 'intro';
+  $('#location-entry-message').textContent = message;
+  $('#location-entry-stamps').hidden = stage !== 'intro';
+  renderEntryStamps();
   $('#location-entry-map-only').hidden = stage !== 'failed' && stage !== 'denied'; // a way on without location
   $('#location-entry-action').hidden = !action;
   if (action) $('#location-entry-action').textContent = action;
   renderMapSheet(observe());
 }
 
+const renderEntryStamps = () => state.area && $('#location-entry-stamps').replaceChildren(...stampSlots(openedKeys(), buildingName));
+
 // Every way past the start screen lands here; the map then zooms in from the whole-palace view.
 function leaveLocationEntry() {
   showLocationEntry(null);
+  preloadStamps();
   view.startHome(START_ZOOM_IN, observe()?.point, state.area.startPoint);
   restStory();
 }
@@ -725,7 +731,75 @@ function openBuilding(key, obs, p, aimed) {
   view.setVisited(openedKeys());
   if (!walking) persist(record);
   navigator.vibrate?.(80);
+  if (STAMPS.includes(key)) stamping = key;
   showGuide(key);
+  if (stamping) giveStamp(key);
+}
+
+// ---- stamps ----------------------------------------------------------------------
+
+let stamping = null; // the building whose stamp is coming down now: its small one waits for it on the photo
+const cardStamp = Object.assign(new Image(), { className: 'stamp card-stamp', alt: '' });
+
+// On the guide's photo the small stamp of a building already visited; under an unvisited one's summary, how to get it.
+function renderCardStamp(opened = openedKeys()) {
+  const id = activeGuide;
+  const owned = STAMPS.includes(id) && opened.has(id);
+  $('#card').toggleAttribute('data-stamped', owned);
+  if (owned) {
+    if (cardStamp.dataset.building !== id) Object.assign(cardStamp, { src: stampArt(id) }).dataset.building = id;
+    cardStamp.style.visibility = stamping === id ? 'hidden' : '';
+    if (!cardStamp.isConnected) $('#card-photo').append(cardStamp);
+  } else cardStamp.remove();
+  const note = $('#card-stamp-note');
+  note.hidden = !STAMPS.includes(id) || owned;
+  const text = state.mode === 'map' ? copy().stampNoteNoLocation : copy().stampNote;
+  if (note.textContent !== text) note.textContent = text;
+}
+
+async function giveStamp(id) {
+  const label = copy().stampGot.replace('{name}', buildingName(id));
+  const last = allStamped(openedKeys());
+  const shown = await playStamp($('#stamp-moment'), id, label, () => (!last && activeGuide === id ? cardStamp : null));
+  if (stamping === id) stamping = null;
+  renderCardStamp();
+  if (!shown) toast(label, true); // the picture did not come: still say so, never let a stamp pass unnoticed
+  if (!last || !allStamped(openedKeys())) return;
+  $('#stamps-done-list').replaceChildren(...stampSlots(openedKeys(), buildingName));
+  $('#stamps-done').showModal();
+}
+
+let certificate = null; // { key, file, url }: drawn once per language and day
+
+async function showCertificate() {
+  const date = completedAt(currentOpenings())?.toLocaleDateString(language === 'ko' ? 'ko-KR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  if (!date) return;
+  const { certificate: title, certificateFrom: from } = copy();
+  const key = `${language} ${date}`;
+  try {
+    if (certificate?.key !== key) {
+      const picture = await drawCertificate({ title, titleArt: language === 'ko' ? 'title-ko' : null, name: (id) => shortName(buildingName(id)), date, from });
+      if (certificate) URL.revokeObjectURL(certificate.url);
+      const file = new File([picture], 'gyeongbokgung-certificate.png', { type: 'image/png' });
+      certificate = { key, file, url: URL.createObjectURL(file) };
+    }
+  } catch {
+    return toast(copy().certificateError);
+  }
+  const { file, url } = certificate;
+  const label = title.replace('\n', ' ');
+  $('#certificate').setAttribute('aria-label', label);
+  Object.assign($('#certificate-picture'), { src: url, alt: `${label}. ${STAMPS.map(buildingName).join(', ')}. ${date}` });
+  Object.assign($('#certificate-save'), { href: url, download: file.name });
+  $('#certificate-send').hidden = !navigator.canShare?.({ files: [file] });
+  $('#stamps-done').close();
+  if (!$('#certificate').open) $('#certificate').showModal();
+}
+
+function sendCertificate() {
+  navigator.share({ files: [certificate.file] }).catch((e) => {
+    if (e.name !== 'AbortError') toast(copy().certificateError); // AbortError: the visitor closed the share sheet
+  });
 }
 
 // ---- persistence ---------------------------------------------------------------
@@ -788,6 +862,7 @@ function loadStoredVisits() {
       const fresh = new Set(state.visits.map((v) => v.id));
       state.visits = [...loaded.filter((v) => !fresh.has(v.id)), ...state.visits];
       visitsLoaded = true;
+      renderEntryStamps();
       refresh();
     })
     .catch(() => toast('저장된 기록을 불러오지 못했어요 — 다시 시도할게요. 이 브라우저에서는 저장이 안 될 수 있어요'));
@@ -945,6 +1020,7 @@ function showGuide(id, { expanded = false, addHistory = true, compactGuide = fal
   activeGuide = id;
   if (goal?.id === id) setGoal(null);
   renderNext();
+  renderCardStamp();
   guideFrom = here;
   selectedBuilding = id;
   view.select(id);
@@ -1021,6 +1097,7 @@ function updateLanguage() {
   $('#language-name').textContent = strings.languageName;
   $('#open-settings').setAttribute('aria-label', strings.settings);
   $('#preview-close').setAttribute('aria-label', strings.closeSelection);
+  $('#certificate-close').setAttribute('aria-label', strings.close);
   renderStory();
   if (locationEntry) showLocationEntry(locationEntry);
   for (const button of document.querySelectorAll('[data-language]')) {
@@ -1031,6 +1108,7 @@ function updateLanguage() {
     if (activeGuide) {
       renderGuide(activeGuide);
       renderNext();
+      renderCardStamp();
       guideSheet.updateLabels();
     }
     renderMapSheet(observe());
@@ -1098,6 +1176,7 @@ function enterMap() {
   showLocationEntry('intro');
   view.fit({ bottom: $('#location-entry').offsetHeight });
   setMode(preview || walking ? 'sim' : 'map');
+  renderEntryStamps(); // the stamps kept from an earlier visit belong to this mode
   $('#start-note').hidden = true;
 }
 
@@ -1150,7 +1229,7 @@ function bindControls() {
     if (returnToCompactGuide && activeGuide && !event.state?.guide) {
       returnToCompactGuide = false;
       guideSheet.compact();
-    } else if (event.state?.guide && !$('#map').inert && openedKeys().has(event.state.guide)) {
+    } else if (event.state?.guide && !$('#map').inert && (hasGuide(event.state.guide) || openedKeys().has(event.state.guide))) {
       showGuide(event.state.guide, { expanded: true, addHistory: false, compactGuide: event.state.compactGuide });
     } else if (activeGuide && guideSheet.stage() === 'expanded') {
       guideSheet.compact();
@@ -1180,6 +1259,10 @@ function bindControls() {
   $('#support').addEventListener('click', (event) => {
     if (event.target === event.currentTarget || event.target.closest('#support a')) event.currentTarget.close();
   });
+  $('#stamps-done-open').addEventListener('click', showCertificate);
+  $('#stamps-done-close').addEventListener('click', () => $('#stamps-done').close());
+  $('#certificate-close').addEventListener('click', () => $('#certificate').close());
+  $('#certificate-send').addEventListener('click', sendCertificate);
   $('#progress').addEventListener('click', () => {
     $('#settings').close();
     renderRecords();

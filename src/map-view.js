@@ -1,6 +1,7 @@
 // Leaflet display. Geometry stays in the placement's local metre coordinates.
 import { centroid, dist, rotate } from './geo.js';
 import { fromView, screenBearing, toView, turnFor } from './camera.js';
+import { STAMPS, shortName, stampArt } from './stamps.js';
 
 const L = window.L;
 const blue = '#1657c6';
@@ -76,7 +77,7 @@ function labelLeader(edge, label, center) {
 const WALKED_ON = 20; // metres: more than a standing visitor's position wanders
 const IDLE_RETURN_MS = 4000; // after the visitor stops moving the map by hand, it goes back to its home view
 
-export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTurn, onIdle }) {
+export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTurn, onIdle, onBadge }) {
   const map = L.map(el, { crs, zoomControl: false, minZoom: 14, maxZoom: 20, zoomSnap: 0.05 });
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
@@ -106,6 +107,19 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
   };
   locate.addTo(map);
   const locateButton = locate.getContainer();
+
+  // With all six stamps a small badge appears across from "my location"; it opens the certificate.
+  const badge = L.control({ position: 'bottomright' });
+  let badgeLabel = '';
+  badge.onAdd = () => {
+    const button = L.DomUtil.create('button', 'map-badge');
+    button.type = 'button';
+    button.setAttribute('aria-label', badgeLabel);
+    button.append(Object.assign(new Image(), { src: stampArt('badge'), alt: '' }));
+    L.DomEvent.disableClickPropagation(button);
+    L.DomEvent.on(button, 'click', onBadge);
+    return button;
+  };
   new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(el);
 
   const buildingsLayer = L.layerGroup().addTo(map);
@@ -186,17 +200,20 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
     });
 
     const placed = [];
-    const ordered = [...entries].sort((a, b) => b.edge.getSize().x - a.edge.getSize().x);
+    // The six with a stamp first, then the wider building: a crowded map drops the other names before theirs.
+    const ordered = [...entries].sort((a, b) => b.entry.main - a.entry.main || b.edge.getSize().x - a.edge.getSize().x);
     const palace = L.bounds(project(boundary.getBounds().getNorthWest()), project(boundary.getBounds().getSouthEast()));
     for (const item of ordered) {
       const { entry, anchor, edge, size } = item;
       const half = size.divideBy(2);
+      // One of the six may cover the faint sketch of a building without a stamp rather than stay unnamed.
+      const rivals = entry.main ? entries.filter((other) => other.entry.main) : entries;
       const boundsAt = (point) => L.bounds(point.subtract(half), point.add(half));
       const fits = (point) => {
         const bounds = boundsAt(point);
-        if (placed.some((other) => bounds.overlaps(other)) || entries.some((other) => bounds.overlaps(other.edge))) return false;
+        if (placed.some((other) => bounds.overlaps(other)) || rivals.some((other) => bounds.overlaps(other.edge))) return false;
         const own = gapBetween(bounds, edge); // a name nearer to another building would read as that one's
-        return entries.every((other) => other === item || gapBetween(bounds, other.edge) > own);
+        return rivals.every((other) => other === item || gapBetween(bounds, other.edge) > own);
       };
       const band = Math.max(palace.getSize().x / 2 + 5, half.x);
       const middleX = palace.getCenter().x;
@@ -310,7 +327,7 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
       // (lower on screen) building covers the one behind it.
       const drawing = (id, kind, center, options = {}) => {
         const [left, bottom, right, top] = art.halls[id].bounds;
-        const layer = L.imageOverlay(`${ART}${id}-${kind}.webp`, [[0, 0], [1, 1]], { pane: 'buildingArt', className: `building-art building-art-${kind}`, alt: '', ...options }).addTo(buildingsLayer);
+        const layer = L.imageOverlay(`${ART}${id}-${kind}.webp`, [[0, 0], [1, 1]], { pane: 'buildingArt', className: `building-art building-art-${kind}${STAMPS.includes(id) ? ' main' : ''}`, alt: '', ...options }).addTo(buildingsLayer);
         draw(() => {
           const [lat, lng] = ll(center);
           layer.setBounds(L.latLngBounds([lat + bottom - center[1], lng + left - center[0]], [lat + top - center[1], lng + right - center[0]]));
@@ -330,16 +347,17 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
           }).addTo(buildingsLayer);
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'building-label';
+        const main = STAMPS.includes(b.id); // has a stamp: its name is clear and carries a small stamp mark
+        button.className = main ? 'building-label main' : 'building-label';
         button.dataset.building = b.id;
         L.DomEvent.disableClickPropagation(button);
         button.addEventListener('click', () => onBuildingClick(b.id, center));
-        const pin = L.marker([0, 0], { keyboard: false, icon: L.divIcon({ html: button, className: 'label-pin', iconSize: [0, 0] }) }).addTo(buildingsLayer);
+        const pin = L.marker([0, 0], { keyboard: false, icon: L.divIcon({ html: button, className: 'label-pin', iconSize: [0, 0] }), zIndexOffset: main ? 10000 : 0 }).addTo(buildingsLayer);
         // Before a visit a pale sketch; the painted view fades in over it after one.
         const tap = { interactive: true, bubblingMouseEvents: false };
         const onTap = (event) => onBuildingClick(b.id, local(event.latlng));
         const entry = {
-          button, visited: false, center: null,
+          button, main, visited: false, center: null,
           sketch: drawing(b.id, 'sketch', center, tap).on('click', onTap),
           color: drawing(b.id, 'color', center, tap).on('click', onTap),
           side: labelSides[b.id] ?? [0, 1], leader: L.polyline([], leaderStyle).addTo(buildingsLayer),
@@ -378,13 +396,21 @@ export function createMapView(el, { onMapClick, onBuildingClick, onLocate, onTur
         if (visited === entry.visited) continue;
         entry.visited = visited;
         entry.color.getElement()?.classList.toggle('visited', visited);
+        entry.button.classList.toggle('visited', visited);
       }
     },
-    setLanguage(name, { locate, headingUp }) {
+    setBadge(on) {
+      if (on === Boolean(badge.getContainer()?.isConnected)) return;
+      if (on) badge.addTo(map);
+      else badge.remove();
+    },
+    setLanguage(name, { locate, headingUp, openCertificate }) {
+      badgeLabel = openCertificate;
+      badge.getContainer()?.setAttribute('aria-label', badgeLabel);
       northButton.setAttribute('aria-label', headingUp);
       locateButton.textContent = locate;
       for (const [id, { button }] of buildings) {
-        button.textContent = name(id).replace(/ (Hall|Gate|Pavilion|Kitchen)$/, ''); // short on the map, full in the panel
+        button.textContent = shortName(name(id));
         button.setAttribute('aria-label', name(id));
       }
       layoutLabels();
