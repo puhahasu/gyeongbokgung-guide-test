@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0062F5">
+  <meta name="robots" content="noindex, nofollow">
+  <title>경복궁 쉬운 안내</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="src/style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="bar" inert>
+    <span class="brand" data-copy="brand">경복궁 쉬운 안내</span>
+    <button id="open-support" class="support-btn" type="button"><span aria-hidden="true">☕</span><span data-copy="supportButton">응원하기</span></button>
+    <div class="language-slot"></div>
+    <button id="open-settings" class="icon-btn preview-only" type="button" aria-label="Preview settings" hidden><span aria-hidden="true"></span></button>
+  </header>
+  <main id="map" aria-label="경복궁 지도" inert></main>
+  <section id="walk-bar" class="walk-bar" aria-label="가상 체험" hidden>
+    <p id="walk-title" role="status"></p>
+    <div id="walk-scenes"></div>
+  </section>
+  <p id="start-note" role="status">지도를 불러오는 중이에요.</p>
+  <section id="location-entry" class="sheet building-preview" aria-labelledby="location-entry-title" hidden>
+    <h2 id="location-entry-title" aria-live="polite"></h2>
+    <p id="location-entry-intro" data-copy="locationIntro">건물에 가까워지면 이야기가 화면에 나타나요. 한 번 열린 이야기는 지도에서 다시 눌러 읽을 수 있어요.</p>
+    <p id="location-entry-message"></p>
+    <button id="location-entry-action" class="primary" type="button">시작하기</button>
+    <button id="location-entry-map-only" class="secondary" type="button" data-copy="mapOnly" hidden>지도만 보기</button>
+  </section>
+  <section id="map-sheet" class="sheet" aria-live="polite" hidden>
+    <h2 id="preview-main"></h2>
+    <button id="preview-close" class="building-panel-close" type="button" aria-label="건물 선택 닫기" hidden>×</button>
+    <p id="preview-sub"></p>
+    <button id="preview-action" class="secondary" type="button" hidden></button>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <section id="place-bar" class="place-bar" hidden>
+    <p>지도를 탭하면 그곳이 궁 중심이 돼요</p>
+    <label>회전 <output id="rotation-out">0</output>°
+      <input id="rotation" type="range" min="0" max="359" step="1" value="0"></label>
+    <div class="row">
+      <button id="place-here" type="button" class="secondary gps-only">내 위치를 중심으로</button>
+      <button id="place-done" type="button" class="primary">완료</button>
+    </div>
+  </section>
+
+  <details id="language" class="language" hidden>
+    <summary><span id="language-flag" aria-hidden="true">🇰🇷</span><span id="language-name">한국어</span></summary>
+    <div id="language-options">
+      <button type="button" data-language="ko" lang="ko" aria-pressed="true">🇰🇷 한국어</button>
+      <button type="button" data-language="en" lang="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </details>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>설정</h2>
+      <fieldset>
+        <legend>위치 소스</legend>
+        <label><input type="radio" name="mode" value="sim" checked> 시뮬레이션 (지도 탭 = 내 위치)</label>
+        <label><input type="radio" name="mode" value="gps"> 실제 GPS</label>
+      </fieldset>
+      <fieldset class="sim-only">
+        <legend>시뮬레이션</legend>
+        <label>GPS 오차 <output id="accuracy-out">10</output> m
+          <input id="accuracy" type="range" min="3" max="40" step="1" value="10"></label>
+      </fieldset>
+      <fieldset>
+        <legend>건물 배치</legend>
+        <p id="placement-status" class="sub"></p>
+        <button id="place-start" type="button" class="secondary">배치 옮기기·회전 (지도에서)</button>
+        <button id="place-reset" type="button" class="secondary">실제 위치로 되돌리기</button>
+      </fieldset>
+      <fieldset>
+        <legend>데이터</legend>
+        <button id="reset" type="button" class="danger">열린 곳·기록 초기화</button>
+      </fieldset>
+      <button id="progress" type="button" class="secondary">방문 기록 보기</button>
+      <button class="primary" value="close">닫기</button>
+    </form>
+  </dialog>
+
+  <dialog id="support" aria-labelledby="support-title">
+    <form method="dialog">
+      <h2 id="support-title" tabindex="-1" autofocus data-copy="supportTitle">커피 한 잔으로 응원해 주세요!</h2>
+      <p data-copy="supportBody">경복궁 쉬운 안내는 무료로 운영돼요. 둘러보는 데 도움이 되셨다면, 작은 응원이 안내를 이어 가는 힘이 돼요.</p>
+      <ul class="support-tiers">
+        <li><span aria-hidden="true">☕</span><b data-copy="tierCoffee">커피 한 잔</b><span data-copy="tierCoffeePrice">하트 1개, 3,000원</span></li>
+        <li><span aria-hidden="true">🥯</span><b data-copy="tierBagel">커피와 베이글</b><span data-copy="tierBagelPrice">하트 3개, 9,000원</span></li>
+        <li><span aria-hidden="true">🍱</span><b data-copy="tierMeal">든든한 한 끼</b><span data-copy="tierMealPrice">하트 6개, 18,000원</span></li>
+      </ul>
+      <p class="sub" data-copy="supportHow">다음 화면(크티)에서 하트 개수를 골라 주세요.</p>
+      <a class="primary support-go" href="https://ctee.kr/place/markseo/donation" target="_blank" rel="noopener" data-copy="supportAction">커피 한 잔 사 주기</a>
+      <a class="secondary support-go" href="https://tally.so/r/J1ReNY" target="_blank" rel="noopener" data-copy="supportFeedback">피드백으로 응원하기</a>
+    </form>
+  </dialog>
+
+  <dialog id="records">
+    <form method="dialog">
+      <h2>방문 기록</h2>
+      <div id="stats" class="stats"></div>
+      <ul id="record-list" class="record-list"></ul>
+      <button id="export" type="button" class="secondary">기록 내보내기 (JSON)</button>
+      <p class="sub">열린 시각·위치·방향은 이 기기에만 남아요. Safari는 오래 안 쓰면 사이트 데이터를 지울 수 있으니 체험 후 내보내 두세요.</p>
+      <button class="primary" value="close">닫기</button>
+    </form>
+  </dialog>
+
+  <dialog id="card" class="card" data-stage="closed" aria-labelledby="card-name">
+    <button id="card-close" class="building-panel-close" type="button" data-sheet-close>×</button>
+    <article id="card-guide" data-sheet-content>
+      <h1 id="card-name" tabindex="-1" data-sheet-title></h1>
+      <div id="card-photo"></div>
+      <p id="card-summary" class="card-summary"></p>
+      <div id="card-story" class="card-story"></div>
+      <section id="card-looks" class="card-looks"><h2 data-copy="looksTitle">눈여겨볼 것</h2><div id="card-looks-list"></div></section>
+      <section id="card-look" class="card-look"><h2 id="card-look-title"></h2><p id="card-look-text"></p></section>
+      <details id="card-more" class="card-more"><summary data-copy="fullText">더 읽기</summary><div id="card-body" class="card-body"></div></details>
+      <footer id="card-photo-credit" class="card-credits" hidden></footer>
+    </article>
+    <div id="card-next" role="status" hidden></div>
+    <button id="card-grip" class="sheet-grip" type="button" data-sheet-grip aria-expanded="false"><span></span></button>
+  </dialog>
+  <dialog id="palace-story" data-stage="closed" aria-labelledby="palace-story-title">
+    <header class="story-header">
+      <h1 id="palace-story-title" tabindex="-1" data-sheet-title></h1>
+    </header>
+    <button id="story-back" class="building-panel-close" type="button" data-sheet-close>×</button>
+    <article class="story-content" data-sheet-content>
+      <p id="palace-summary" class="card-summary"></p>
+      <div id="palace-body" class="card-body"></div>
+      <p class="story-support">
+        <span data-copy="supportNote">즐겁게 둘러보셨나요? 커피 한 잔으로 응원해 주세요.</span>
+        <button class="primary" type="button" data-open-support data-copy="supportOpen">응원하기</button>
+      </p>
+    </article>
+    <button id="story-grip" class="sheet-grip" type="button" data-sheet-grip aria-expanded="false"><span></span></button>
+  </dialog>
+  <script>
+    // Plain script: shows a recovery message even when the app's modules fail to load.
+    (function () {
+      // The one place the page's language is decided (app.js reads <html lang>): the visitor's saved
+      // choice, else the browser's language. These notes must show even when the modules fail.
+      var language;
+      try { language = JSON.parse(localStorage.getItem('gyeongbokgung-guide:language')); } catch (e) {}
+      if (language !== 'ko' && language !== 'en') language = /^ko\b/.test(navigator.language || '') ? 'ko' : 'en';
+      document.documentElement.lang = language;
+      var notes = {
+        ko: { loading: '지도를 불러오는 중이에요.', updating: '새 버전을 받는 중이에요…', slow: '지도가 늦게 열리고 있어요. 계속 안 되면 새로고침해 주세요.' },
+        en: { loading: 'Loading the map…', updating: 'Getting the latest version…', slow: 'The map is taking a while. If it doesn’t open, please refresh.' },
+      }[language];
+      document.getElementById('start-note').textContent = notes.loading;
+      var HEALED_AT = 'gyeongbokgung-guide:healedAt';
+      // GitHub Pages lets a browser cache each file for 10 minutes, so right after a deploy a phone can
+      // run new files mixed with stale ones, which breaks start-up — and a normal reload keeps the stale
+      // ones. Self-heal: fetch every same-origin file this page loaded again past the cache, then reload
+      // once. A second failure within a minute is a real error and stays on screen.
+      window.gpsTestSelfHeal = function () {
+        try {
+          if (Date.now() - Number(sessionStorage.getItem(HEALED_AT) || 0) < 60000) return false;
+          sessionStorage.setItem(HEALED_AT, String(Date.now()));
+        } catch (e) {
+          return false; // no storage, no loop guard: don't risk reloading forever
+        }
+        var own = location.origin + '/';
+        var urls = [location.href].concat(performance.getEntriesByType('resource')
+          .map(function (r) { return r.name; })
+          .filter(function (u) { return u.indexOf(own) === 0; }));
+        document.getElementById('start-note').textContent = notes.updating;
+        Promise.all(urls.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); }))
+          .then(function () { location.reload(); });
+        return true;
+      };
+      // A module of ours failing to load or link (e.g. a stale file missing a new export).
+      window.addEventListener('error', function (e) {
+        if (!document.getElementById('start-note').hidden && e.filename && e.filename.indexOf(location.origin + '/') === 0) window.gpsTestSelfHeal();
+      });
+      // Watch map loading: heal as soon as start-up reports a failure (even stale code marks
+      // #start-note with data-error), or when everything has loaded and it is still stuck at 8 s.
+      var started = Date.now();
+      var watch = setInterval(function () {
+        var note = document.getElementById('start-note');
+        var loaded = document.readyState === 'complete';
+        if (note.hidden) return clearInterval(watch);
+        if (loaded && note.dataset.error) {
+          clearInterval(watch);
+          window.gpsTestSelfHeal();
+          return;
+        }
+        if (Date.now() - started < 8000) return;
+        clearInterval(watch);
+        if (loaded && window.gpsTestSelfHeal()) return; // everything loaded, yet stuck
+        if (note.dataset.error) return;
+        note.textContent = notes.slow;
+      }, 500);
+    })();
+  </script>
+</body>
+</html>

@@ -154,7 +154,7 @@ function clearScene() {
 }
 
 function playScene(scene) {
-  const { path, seconds = 0, arrive = false, opened = [], guide, reading = false } = scene;
+  const { path, seconds, opened = [], guide } = scene;
   const place = (share) => {
     state.sim.point = pointAlong(path, share);
     refresh();
@@ -163,20 +163,16 @@ function playScene(scene) {
   state.visits = opened.map((id) => ({ id: makeId(), kind: 'open', mode: state.mode, placement: structuredClone(state.placement), buildingId: id, placeId: id }));
   state.sim.point = path[0];
   if (locationEntry) leaveLocationEntry();
-  dwell = createDwell(arrive ? 0 : AREA_DEFAULTS.dwellMs);
+  dwell = createDwell(AREA_DEFAULTS.dwellMs);
   refresh();
   if (guide) showGuide(guide);
   view.goHome(path[0], guideSheet.inset()); // even if the map was moved by hand
-  if (reading) showGuide(guide, { expanded: true, compactGuide: true });
-  if (path.length > 1 && !seconds) place(1);
-  else if (seconds) {
-    const began = performance.now();
-    walkTimer = setInterval(() => {
-      const share = (performance.now() - began) / 1000 / seconds;
-      if (share >= 1) clearInterval(walkTimer);
-      place(share);
-    }, 100);
-  }
+  const began = performance.now();
+  walkTimer = setInterval(() => {
+    const share = (performance.now() - began) / 1000 / seconds;
+    if (share >= 1) clearInterval(walkTimer);
+    place(share);
+  }, 100);
   markScene(scene);
 }
 
@@ -202,7 +198,8 @@ function walkRestart() {
 }
 
 function markScene(scene) {
-  $('#walk-title').textContent = scene?.title ?? '숫자를 누르면 그 장면으로 가요';
+  const old = scene && !state.buildingGuide[scene.to].looks; // its new text is not in the app yet
+  $('#walk-title').textContent = scene ? scene.title + (old ? ' (예전 글)' : '') : '숫자를 누르면 그 장면으로 가요';
   [...$('#walk-scenes').children].forEach((button, i) => button.setAttribute('aria-pressed', String(!!scene && SCENES[i] === scene)));
 }
 
