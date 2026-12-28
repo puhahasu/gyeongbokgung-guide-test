@@ -795,20 +795,19 @@ async function showCertificate() {
   $('#certificate').setAttribute('aria-label', label);
   Object.assign($('#certificate-picture'), { src: url, alt: `${label}. ${STAMPS.map(buildingName).join(', ')}. ${date}` });
   Object.assign($('#certificate-save'), { href: url, download: file.name });
-  // An iPhone puts a downloaded picture in Files, never in Photos. Only its share window ("Save Image") or a long press
-  // on the picture gets it there, so on an iPhone that window is the one button.
-  const canSend = Boolean(navigator.canShare?.({ files: [file] }));
-  $('#certificate-save').hidden = isIPhone;
-  $('#certificate-send').hidden = !canSend;
-  $('#certificate-send').className = isIPhone ? 'primary' : 'secondary';
-  $('#certificate-send').textContent = isIPhone ? copy().saveOrSend : copy().sendImage;
+  const canShare = Boolean(navigator.canShare?.({ files: [file] }));
+  $('#certificate-save').hidden = isIPhone && !canShare;
   $('#certificate-hint').hidden = !isIPhone;
-  $('#certificate-hint').textContent = canSend ? copy().saveHint : copy().pressHint;
+  $('#certificate-hint').textContent = canShare ? copy().saveHint : copy().pressHint;
   $('#stamps-done').close();
   if (!$('#certificate').open) $('#certificate').showModal();
 }
 
-function sendCertificate() {
+// One button that saves (user decision, 2026-12-29: once it is in Photos, visitors share it their own way). An iPhone puts a
+// downloaded picture in Files, never in Photos: only its share window ("Save Image") or a long press on the picture does.
+function saveCertificate(event) {
+  if (!isIPhone) return; // the link downloads the picture
+  event.preventDefault();
   navigator.share({ files: [certificate.file] }).catch((e) => {
     if (e.name !== 'AbortError') toast(copy().certificateError); // AbortError: the visitor closed the share sheet
   });
@@ -1278,7 +1277,7 @@ function bindControls() {
   $('#stamps-done-open').addEventListener('click', showCertificate);
   $('#stamps-done-close').addEventListener('click', () => $('#stamps-done').close());
   $('#certificate-close').addEventListener('click', () => $('#certificate').close());
-  $('#certificate-send').addEventListener('click', sendCertificate);
+  $('#certificate-save').addEventListener('click', saveCertificate);
   $('#progress').addEventListener('click', () => {
     $('#settings').close();
     renderRecords();
