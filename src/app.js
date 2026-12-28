@@ -771,6 +771,8 @@ async function giveStamp(id) {
   $('#stamps-done').showModal();
 }
 
+// An iPad calls itself a Mac, but a Mac has no touch screen.
+const isIPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let certificate = null; // { key, file, url }: drawn once per language and day
 
 async function showCertificate() {
@@ -793,7 +795,15 @@ async function showCertificate() {
   $('#certificate').setAttribute('aria-label', label);
   Object.assign($('#certificate-picture'), { src: url, alt: `${label}. ${STAMPS.map(buildingName).join(', ')}. ${date}` });
   Object.assign($('#certificate-save'), { href: url, download: file.name });
-  $('#certificate-send').hidden = !navigator.canShare?.({ files: [file] });
+  // An iPhone puts a downloaded picture in Files, never in Photos. Only its share window ("Save Image") or a long press
+  // on the picture gets it there, so on an iPhone that window is the one button.
+  const canSend = Boolean(navigator.canShare?.({ files: [file] }));
+  $('#certificate-save').hidden = isIPhone;
+  $('#certificate-send').hidden = !canSend;
+  $('#certificate-send').className = isIPhone ? 'primary' : 'secondary';
+  $('#certificate-send').textContent = isIPhone ? copy().saveOrSend : copy().sendImage;
+  $('#certificate-hint').hidden = !isIPhone;
+  $('#certificate-hint').textContent = canSend ? copy().saveHint : copy().pressHint;
   $('#stamps-done').close();
   if (!$('#certificate').open) $('#certificate').showModal();
 }
@@ -1183,6 +1193,10 @@ function enterMap() {
 }
 
 function bindControls() {
+  // The focus ring is only for someone moving with the Tab key (style.css).
+  const keyboard = (on) => document.documentElement.toggleAttribute('data-keyboard', on);
+  document.addEventListener('keydown', (event) => event.key === 'Tab' && keyboard(true), true);
+  document.addEventListener('pointerdown', () => keyboard(false), true);
   const picker = $('#language');
   $('body > .bar .language-slot').append(picker);
   picker.hidden = false;

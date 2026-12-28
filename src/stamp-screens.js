@@ -6,7 +6,6 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LAND_MS = 320; // the stamp comes down
 const HOLD_MS = 1200; // and stays, big, in the middle of the screen
 const SETTLE_MS = 420; // then shrinks onto the building's photo
-const TILT = 'rotate(-6deg)';
 
 async function loadImage(src) {
   const image = Object.assign(new Image(), { src });
@@ -40,9 +39,9 @@ export async function playStamp(layer, id, label, landing) {
   const tapped = new Promise((done) => layer.addEventListener('click', done, { once: true }));
   if (!calm()) {
     image.animate([
-      { transform: `${TILT} scale(1.9)`, opacity: 0 },
-      { transform: `${TILT} scale(.95)`, opacity: 1, offset: 0.72 },
-      { transform: `${TILT} scale(1)`, opacity: 1 },
+      { transform: 'scale(1.9)', opacity: 0 },
+      { transform: 'scale(.95)', opacity: 1, offset: 0.72 },
+      { transform: 'scale(1)', opacity: 1 },
     ], { duration: LAND_MS, easing: 'ease-in' });
   }
   await Promise.race([wait(LAND_MS + HOLD_MS), tapped]);
@@ -53,7 +52,7 @@ export async function playStamp(layer, id, label, landing) {
     const timing = { duration: SETTLE_MS, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' };
     const [x, y] = spot ? middle(spot).map((v, axis) => v - middle(from)[axis]) : [0, 0];
     const running = [
-      image.animate(spot ? { transform: `translate(${x}px, ${y}px) ${TILT} scale(${spot.width / from.width})` } : { opacity: 0 }, timing),
+      image.animate(spot ? { transform: `translate(${x}px, ${y}px) scale(${spot.width / from.width})` } : { opacity: 0 }, timing),
       layer.animate({ backgroundColor: 'transparent' }, timing),
     ];
     await Promise.race([Promise.all(running.map((animation) => animation.finished)), wait(SETTLE_MS + 200)]);

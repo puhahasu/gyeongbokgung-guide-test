@@ -27,7 +27,14 @@ body {
 button, input { font: inherit; }
 button, summary { cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+/* No ring and no tap flash around anything a finger touches. When a window opens, the browser itself moves the focus to
+   its first button and an iPhone draws the ring there, so every new window used to bring the blue square back. The ring
+   is only for someone moving with the Tab key (data-keyboard, set in app.js); titles that take the focus never show it.
+   test/style.test.mjs keeps it this way: do not add an outline anywhere else. */
+html { -webkit-tap-highlight-color: transparent; }
+:focus, :focus-visible { outline: none; }
+html[data-keyboard] :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+html [tabindex="-1"]:focus-visible { outline: none; }
 [hidden] { display: none !important; }
 .bar {
   height: calc(var(--nav-height) + var(--safe-t));
@@ -138,7 +145,6 @@ button:disabled { opacity: .45; cursor: default; }
   clip-path: polygon(39% 0%, 61% 0%, 66% 17%, 73% 21%, 89% 16%, 100% 34%, 89% 48%, 89% 52%, 100% 66%, 89% 84%, 73% 79%, 66% 83%, 61% 100%, 39% 100%, 34% 83%, 27% 79%, 11% 84%, 0% 66%, 11% 52%, 11% 48%, 0% 34%, 11% 16%, 27% 21%, 34% 17%);
   mask-image: radial-gradient(circle, transparent 0 4px, #000 4.5px);
 }
-.building-label { -webkit-tap-highlight-color: transparent; }
 #start-note {
   position: fixed;
   z-index: 1000;
@@ -309,7 +315,6 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
   background: transparent;
   color: #465e58;
   font-size: 25px;
-  -webkit-tap-highlight-color: transparent;
 }
 :is(#card, #palace-story)[data-stage="expanded"] .building-panel-close { top: calc(25px + var(--safe-t)); }
 #card[data-stage="expanded"] .building-panel-close { top: calc(2px + var(--safe-t)); right: 6px; color: var(--ink); } /* in the strip above the photo and text, never over them */
@@ -384,11 +389,11 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
    OFFER_NEXT in next.js) stays quiet: the building the visitor is at comes first. */
 /* A visited building's small stamp hangs over the corner of its photo while the guide rests over the map. */
 #card-photo { position: relative; }
-.card-stamp { position: absolute; right: -18px; bottom: -20px; width: 58px; transform: rotate(-6deg); filter: drop-shadow(0 2px 5px #0003); }
+.card-stamp { position: absolute; right: -18px; bottom: -20px; width: 58px; filter: drop-shadow(0 2px 4px #0003); }
 #card[data-stage] #card-photo .card-stamp { width: 58px; aspect-ratio: 1; border-radius: 50%; } /* over the photo's own rules */
 #card[data-stage="expanded"] .card-stamp, #card[data-stage="expanded"] .stamp-note { display: none; }
-#card[data-stage="compact"][data-stamped] #card-guide { padding-bottom: 20px; }
-#card[data-stage="compact"][data-stamped] .sheet-grip { margin-top: -20px; }
+#card[data-stage="compact"][data-stamped] #card-guide { padding-bottom: 28px; }
+#card[data-stage="compact"][data-stamped] .sheet-grip { margin-top: -28px; }
 #card[data-stage="compact"]:not([data-stamped]) #card-photo { grid-row: 2 / span 2; }
 .stamp-note { grid-column: 1; display: flex; align-items: center; gap: 8px; margin: 0; color: #5d6e80; font-size: 14px; line-height: 1.4; word-break: keep-all; }
 .stamp-note::before { content: ''; flex: none; width: 22px; height: 22px; border: 1.6px dashed #b3bec5; border-radius: 50%; }
@@ -417,9 +422,6 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 #card[data-stage="compact"][data-next] .sheet-grip { height: 44px; padding-bottom: 0; }
 #card[data-stage="expanded"][data-next] #card-guide { padding-bottom: 16px; }
 #card-name { margin: 0; font-size: 27px; line-height: 1.32; letter-spacing: -.04em; word-break: keep-all; text-wrap: balance; }
-#card-name:focus, #palace-story-title:focus { outline: none; }
-#support :focus { outline: none; } /* no focus ring or tap flash anywhere in the support dialog */
-#support * { -webkit-tap-highlight-color: transparent; }
 #card-photo figure { margin: 0; }
 #card-photo img { display: block; width: 100%; max-height: 40dvh; object-fit: contain; border-radius: 10px; }
 .card-summary { margin: 12px 0; font-size: 17px; font-weight: 700; line-height: 1.65; word-break: keep-all; }
@@ -554,7 +556,7 @@ body.mode-gps .sim-only, body:not(.mode-gps) .gps-only { display: none; }
 html[lang="en"] .stamp-slot { font-size: 0; } /* English names do not fit a circle this small; they are on the map */
 /* The stamp comes down in the middle of the screen (stamp-screens.js moves it). */
 .stamp-moment { position: fixed; z-index: 4000; inset: 0; display: grid; place-items: center; background: #f8f3e6e6; }
-.stamp-moment img { width: min(300px, 78vw); aspect-ratio: 1; border-radius: 50%; background: #fffdf8; transform: rotate(-6deg); box-shadow: 0 10px 22px #7a1f1433; will-change: transform; }
+.stamp-moment img { width: min(300px, 78vw); aspect-ratio: 1; border-radius: 50%; background: #fffdf8; box-shadow: 0 10px 22px #7a1f1433; will-change: transform; }
 .stamp-screen[open] {
   position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto;
@@ -563,12 +565,13 @@ html[lang="en"] .stamp-slot { font-size: 0; } /* English names do not fit a circ
 .stamp-screen::backdrop { background: transparent; }
 .stamp-screen > * { flex: none; }
 #stamps-done h2 { font-size: 23px; line-height: 1.4; letter-spacing: -.03em; text-align: center; word-break: keep-all; }
-#stamps-done h2:focus { outline: none; }
 .stamp-grid { grid-template-columns: repeat(3, minmax(0, 104px)); justify-content: center; gap: 14px; width: 100%; margin: 26px 0; }
 #stamps-done .primary { width: 260px; min-height: 50px; }
 .text-btn { min-height: 48px; margin-top: 8px; padding: 0 20px; border: 0; background: none; color: #4b5f70; font-size: 15px; font-weight: 600; }
 .certificate[open] { justify-content: flex-start; background: #22303c; }
 #certificate-close { align-self: flex-end; width: 44px; height: 44px; margin: -6px -12px 0 0; padding: 0; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; }
 #certificate-picture { width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 150px); border-radius: 6px; box-shadow: 0 8px 26px #0006; }
+.certificate:has(.certificate-hint:not([hidden])) #certificate-picture { max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 186px); }
+.certificate-hint { margin-top: 12px; color: #d5dde3; font-size: 14px; line-height: 1.5; text-align: center; word-break: keep-all; }
 .certificate-actions { display: flex; gap: 10px; width: min(331px, 100%); margin-top: 16px; }
 .certificate-actions > * { flex: 1; display: grid; place-items: center; min-height: 50px; text-decoration: none; }
