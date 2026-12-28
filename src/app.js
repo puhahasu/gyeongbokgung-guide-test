@@ -731,15 +731,17 @@ function openBuilding(key, obs, p, aimed) {
   view.setVisited(openedKeys());
   if (!walking) persist(record);
   navigator.vibrate?.(80);
-  if (STAMPS.includes(key)) stamping = key;
+  const stamps = STAMPS.includes(key);
+  if (stamps) stamping = key;
   showGuide(key);
-  if (stamping) giveStamp(key);
+  if (stamps) giveStamp(key);
 }
 
 // ---- stamps ----------------------------------------------------------------------
 
 let stamping = null; // the building whose stamp is coming down now: its small one waits for it on the photo
 const cardStamp = Object.assign(new Image(), { className: 'stamp card-stamp', alt: '' });
+cardStamp.addEventListener('error', () => { cardStamp.hidden = true; }); // no broken picture over the photo
 
 // On the guide's photo the small stamp of a building already visited; under an unvisited one's summary, how to get it.
 function renderCardStamp(opened = openedKeys()) {
@@ -747,7 +749,7 @@ function renderCardStamp(opened = openedKeys()) {
   const owned = STAMPS.includes(id) && opened.has(id);
   $('#card').toggleAttribute('data-stamped', owned);
   if (owned) {
-    if (cardStamp.dataset.building !== id) Object.assign(cardStamp, { src: stampArt(id) }).dataset.building = id;
+    if (cardStamp.dataset.building !== id) Object.assign(cardStamp, { src: stampArt(id), hidden: false }).dataset.building = id;
     cardStamp.style.visibility = stamping === id ? 'hidden' : '';
     if (!cardStamp.isConnected) $('#card-photo').append(cardStamp);
   } else cardStamp.remove();
