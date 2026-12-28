@@ -68,7 +68,23 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Heungnyemun_2018-09-05.jpg",
-  "title": "File:Heungnyemun 2018-09-05.jpg"
+  "title": "File:Heungnyemun 2018-09-05.jpg",
+  "looks": [
+   {
+    "file": "assets/buildings/heungnyemun-bridge.jpg",
+    "author": "Royal Palaces and Tombs Center",
+    "license": "KOGL Type 1",
+    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+    "page": "https://commons.wikimedia.org/wiki/File:경복궁_흥례문_영제교_전경(궁능유적본부)-min.jpg"
+   },
+   {
+    "file": "assets/buildings/heungnyemun-beast.jpg",
+    "author": "Ethan Doyle White",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Detail_in_the_Space_between_the_Heungnyemun_and_Geunjeonmun_Gates_at_Gyeongbokgung_Palace_(II).jpg"
+   }
+  ]
  },
  "geunjeongmun": {
   "file": "assets/buildings/geunjeongmun.jpg",
