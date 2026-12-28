@@ -84,6 +84,22 @@
   "license": "KOGL Type 1",
   "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
   "page": "https://commons.wikimedia.org/wiki/File:경복궁_사정전_전경.jpg",
-  "title": "File:경복궁 사정전 전경.jpg"
+  "title": "File:경복궁 사정전 전경.jpg",
+  "looks": [
+   {
+    "file": "assets/buildings/sajeongjeon-name.jpg",
+    "author": "Cultural Heritage Administration",
+    "license": "KOGL Type 1",
+    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+    "page": "https://commons.wikimedia.org/wiki/File:사정전_정면.jpg"
+   },
+   {
+    "file": "assets/buildings/sajeongjeon-seat.jpg",
+    "author": "Cultural Heritage Administration",
+    "license": "KOGL Type 1",
+    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+    "page": "https://commons.wikimedia.org/wiki/File:사정전_내부.jpg"
+   }
+  ]
  }
 }
