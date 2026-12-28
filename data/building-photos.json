@@ -36,7 +36,23 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_Woldae(20240413)_1.jpg",
-  "title": "File:Gwanghwamun Woldae(20240413) 1.jpg"
+  "title": "File:Gwanghwamun Woldae(20240413) 1.jpg",
+  "looks": [
+   {
+    "file": "assets/buildings/gwanghwamun-gate.jpg",
+    "author": "Tristan Surtel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Guards_at_Gyeongbokgung.jpg"
+   },
+   {
+    "file": "assets/buildings/gwanghwamun-haechi.jpg",
+    "author": "Sadopaul",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Haetae_statue_in_front_of_Gwanghwamun_in_2026.jpg"
+   }
+  ]
  },
  "gyeonghoeru": {
   "file": "assets/buildings/gyeonghoeru.jpg",
