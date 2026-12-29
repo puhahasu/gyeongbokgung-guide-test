@@ -31,12 +31,12 @@
   ]
  },
  "gwanghwamun": {
-  "file": "assets/buildings/gwanghwamun.jpg",
-  "author": "YellowTurtle9",
+  "file": "assets/buildings/gwanghwamun-front.jpg",
+  "author": "*Youngjin",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_Woldae(20240413)_1.jpg",
-  "title": "File:Gwanghwamun Woldae(20240413) 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_20240413.jpg",
+  "title": "File:Gwanghwamun 20240413.jpg",
   "looks": [
    {
     "file": "assets/buildings/gwanghwamun-gate.jpg",
@@ -55,7 +55,7 @@
   ]
  },
  "gyeonghoeru": {
-  "file": "assets/buildings/gyeonghoeru.jpg",
+  "file": "assets/buildings/gyeonghoeru-front.jpg",
   "author": "Frank Schulenburg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -120,12 +120,12 @@
   ]
  },
  "sajeongjeon": {
-  "file": "assets/buildings/sajeongjeon.jpg",
+  "file": "assets/buildings/sajeongjeon-front.jpg",
   "author": "Cultural Heritage Administration",
   "license": "KOGL Type 1",
   "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
-  "page": "https://commons.wikimedia.org/wiki/File:경복궁_사정전_전경.jpg",
-  "title": "File:경복궁 사정전 전경.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:경복궁_사정전_근경.jpg",
+  "title": "File:경복궁 사정전 근경.jpg",
   "looks": [
    {
     "file": "assets/buildings/sajeongjeon-name.jpg",

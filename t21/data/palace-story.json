@@ -1,0 +1,35 @@
+{
+ "ko": {
+  "title": "경복궁 이야기",
+  "summary": "조선의 왕이 살며 나라를 다스리던 궁궐이에요. 1395년에 지은 조선의 첫 궁궐입니다.",
+  "paragraphs": [
+   "새 궁궐에서 잔치가 열린 날, 조선을 세운 태조는 신하 정도전에게 이름을 지어 달라고 했어요. 정도전은 ‘큰 복’을 뜻하는 ‘경복’이라는 이름을 올리고, 왕에게 당부했습니다. “넓은 방에서 편히 지낼 때는 가난한 선비를 도울 생각을 하십시오.” 그래야 왕을 받드는 백성을 저버리지 않는다고요.",
+   "경복궁은 두 번 무너지고 두 번 다시 세운 궁궐이에요. 1592년에 시작된 전쟁 때 불탄 뒤 270년 넘게 폐허로 있다가, 1860년대에 다시 지었습니다. 1910년부터 한국을 지배한 일본은 건물을 대부분 헐고, 궁궐 앞을 가로막아 관청을 지었어요. 한국은 1990년대에 그 관청을 철거하고, 사라진 건물을 하나씩 다시 세우고 있어요. 지금은 왕실 여성들이 살던 ‘영훈당’ 차례입니다."
+  ],
+  "sources": [
+   {
+    "label": "태조실록 · 4년 원문(잔치에서 이름을 짓게 하다, 정도전의 당부)",
+    "url": "https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EC%99%95%EC%A1%B0%EC%8B%A4%EB%A1%9D/%ED%83%9C%EC%A1%B0%EA%B0%95%ED%97%8C%EB%8C%80%EC%99%95%EC%8B%A4%EB%A1%9D/4%EB%85%84"
+   },
+   {
+    "label": "서울시 · 경복궁 중건 이야기",
+    "url": "https://mediahub.seoul.go.kr/archives/2008034"
+   },
+   {
+    "label": "국가기록원 · 경복궁(헐린 건물, 총독부 청사, 복원)",
+    "url": "https://theme.archives.go.kr/next/koreaOfRecord/royalPalace.do"
+   },
+   {
+    "label": "경향신문 · 영훈당 복원(2024)",
+    "url": "https://www.khan.co.kr/article/202403131412001"
+   }
+  ]
+ },
+ "en": {
+  "title": "The Story of Gyeongbokgung",
+  "summary": "Gyeongbokgung, built in 1395, was the first palace of the Joseon dynasty.",
+  "paragraphs": [
+   "The full story of Gyeongbokgung is on its way."
+  ]
+ }
+}
