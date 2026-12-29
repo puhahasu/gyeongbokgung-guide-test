@@ -60,7 +60,23 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg",
-  "title": "File:Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul.jpg"
+  "title": "File:Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul.jpg",
+  "looks": [
+   {
+    "file": "assets/buildings/gyeonghoeru-pillars.jpg",
+    "author": "Royal Palaces and Tombs Center",
+    "license": "KOGL Type 1",
+    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+    "page": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B3%B5%EA%B6%81_%EA%B2%BD%ED%9A%8C%EB%A3%A8_1%EC%B8%B5_%EA%B8%B0%EB%91%A5(%EA%B6%81%EB%8A%A5%EC%9C%A0%EC%A0%81%EB%B3%B8%EB%B6%80)-min.jpg"
+   },
+   {
+    "file": "assets/buildings/gyeonghoeru-bridge.jpg",
+    "author": "Sungslim",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_8574.jpg"
+   }
+  ]
  },
  "heungnyemun": {
   "file": "assets/buildings/heungnyemun.jpg",
@@ -70,13 +86,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Heungnyemun_2018-09-05.jpg",
   "title": "File:Heungnyemun 2018-09-05.jpg",
   "looks": [
-   {
-    "file": "assets/buildings/heungnyemun-bridge.jpg",
-    "author": "Royal Palaces and Tombs Center",
-    "license": "KOGL Type 1",
-    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
-    "page": "https://commons.wikimedia.org/wiki/File:경복궁_흥례문_영제교_전경(궁능유적본부)-min.jpg"
-   },
    {
     "file": "assets/buildings/heungnyemun-beast.jpg",
     "author": "Ethan Doyle White",
@@ -95,11 +104,11 @@
   "title": "File:경복궁 근정문 및 행각 근정문 전경.jpg",
   "looks": [
    {
-    "file": "assets/buildings/geunjeongmun-door.jpg",
-    "author": "hyku",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Geunjeongmun.jpg"
+    "file": "assets/buildings/geunjeongmun-courtyard.jpg",
+    "author": "Richard Mortel from Riyadh, Saudi Arabia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Palace,_Seoul,_1395_(30)_(40419038794).jpg"
    },
    {
     "file": "assets/buildings/geunjeongmun-steps.jpg",
@@ -126,11 +135,11 @@
     "page": "https://commons.wikimedia.org/wiki/File:사정전_정면.jpg"
    },
    {
-    "file": "assets/buildings/sajeongjeon-seat.jpg",
-    "author": "Cultural Heritage Administration",
-    "license": "KOGL Type 1",
-    "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
-    "page": "https://commons.wikimedia.org/wiki/File:사정전_내부.jpg"
+    "file": "assets/buildings/sajeongjeon-sundial.jpg",
+    "author": "Bernat",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Seoul-Gyeongbokgung-Sundial-02.jpg"
    }
   ]
  }

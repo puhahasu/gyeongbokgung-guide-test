@@ -1,0 +1,368 @@
+{
+ "geunjeongjeon": {
+  "summary": "나라의 큰 의식을 치르던 곳이에요. 한글을 만든 세종이 이곳에서 왕이 되었습니다.",
+  "paragraphs": [
+   "1418년, 세종이 스물한 살 때의 일이에요. 아버지 태종이 살아 있을 때 왕위를 물려주었습니다. 붉은 예복을 입은 세종이 나오자, 마당에 줄지어 선 신하들이 축하를 올렸어요.",
+   "세종이 훗날 만든 한글은 지금 한국 사람들이 쓰는 글자예요."
+  ],
+  "looks": [
+   {
+    "title": "왕의 길",
+    "text": "마당 가운데 조금 높은 길은 왕만을 위한 길이에요. 신하들은 양옆 길로 다녔습니다. 이 길을 함부로 걸으면 매 100대를 맞는 벌이 법에 있었어요.",
+    "alt": "마당 가운데로 난 왕의 길"
+   },
+   {
+    "title": "신하들의 자리",
+    "text": "왕의 길 양옆에 줄지어 선 작은 돌은 신하들이 설 자리예요. 벼슬이 높을수록 왕과 가까이 섰습니다.",
+    "alt": "벼슬의 등급을 새긴 돌기둥이 근정전 쪽으로 줄지어 선 모습"
+   },
+   {
+    "title": "왕의 자리",
+    "text": "건물 안 왕의 자리 뒤에 해와 달, 다섯 산을 그린 병풍이 있어요. 만 원짜리 지폐가 있다면 꺼내 보세요. 세종의 얼굴과 함께 이 그림이 있습니다.",
+    "alt": "왕이 앉던 자리와 뒤에 놓인 병풍"
+   }
+  ],
+  "sources": [
+   {
+    "label": "세종실록 · 총서, 근정전에서 왕위에 오르고 신하들의 축하를 받다",
+    "url": "https://sillok.history.go.kr/id/kda_000"
+   },
+   {
+    "label": "세종실록 · 즉위년 8월 11일, 근정전에서 즉위 교서를 반포하다",
+    "url": "https://sillok.history.go.kr/id/kda_10008011_001"
+   },
+   {
+    "label": "고종실록 · 4년 11월 16일, 경복궁에 나가 축하를 받다",
+    "url": "https://sillok.history.go.kr/id/kza_10411016_001"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 경복궁 근정전",
+    "url": "https://encykorea.aks.ac.kr/Article/E0002442"
+   },
+   {
+    "label": "조선왕조실록사전 · 근정전",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EA%B7%BC%EC%A0%95%EC%A0%84(%E5%8B%A4%E6%94%BF%E6%AE%BF)"
+   },
+   {
+    "label": "서울시 · 경복궁 중건 이야기",
+    "url": "https://mediahub.seoul.go.kr/archives/2008034"
+   },
+   {
+    "label": "대명률 13권 · 직행어도(어도를 함부로 걸으면 장 100)",
+    "url": "https://zh.wikisource.org/wiki/%E5%A4%A7%E6%98%8E%E5%BE%8B/13"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 대명률(조선의 일반 형법으로 쓰임)",
+    "url": "https://encykorea.aks.ac.kr/Article/E0014348"
+   },
+   {
+    "label": "국립고궁박물관 · 근정전 소개(왕의 길과 신하들의 길)",
+    "url": "https://artsandculture.google.com/story/6gXhLZsbbnj1LA"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 품계석",
+    "url": "https://encykorea.aks.ac.kr/Article/E0060328"
+   },
+   {
+    "label": "국립고궁박물관 · 오봉도 병풍 설명",
+    "url": "https://artsandculture.google.com/asset/xgGN213GJbIwbg"
+   },
+   {
+    "label": "조선왕조실록사전 · 오봉도",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%98%A4%EB%B4%89%EB%8F%84(%E4%BA%94%E5%B3%B0%E5%9C%96)"
+   },
+   {
+    "label": "한국은행 · 만 원권(세종대왕 초상과 일월오봉도)",
+    "url": "https://www.bok.or.kr/portal/main/contents.do?menuNo=200377"
+   }
+  ]
+ },
+ "gwanghwamun": {
+  "summary": "경복궁의 정문이에요. 왕이 이 문에 나와 백성을 만난 날도 있었습니다.",
+  "paragraphs": [
+   "문 안에는 왕이 살았고, 문을 나서면 백성이 사는 도시가 펼쳐졌습니다. 왕비가 온천에서 돌아오던 어느 날에는, 이 문까지 오는 길가에 구경꾼이 만 명이나 모였어요.",
+   "1891년, 고종은 이 문에 나와 일흔 넘은 노인들에게 쌀을 나누어 주었어요. 그리고 신하에게 말했습니다. “백성이 없다면 어떻게 나라라고 하겠는가?”"
+  ],
+  "looks": [
+   {
+    "title": "왕의 문",
+    "text": "가운데가 왕의 문이에요. 왕세자와 신하들은 양옆 문을 썼습니다. 1867년에는 바라볼 때 오른쪽은 글을 다루는 문관이, 왼쪽은 군사를 맡은 무관이 다니게 했어요.",
+    "alt": "광화문의 가운데 문. 옛 군복을 입은 수문장이 서 있고, 둥근 문 너머로 흥례문이 보인다"
+   },
+   {
+    "title": "말에서 내리던 곳",
+    "text": "문 앞의 돌 동물은 상상의 동물 해치예요. 신하들은 해치가 있는 곳에 오면 말에서 내려야 했습니다. 왕을 공경하는 뜻이었어요.",
+    "alt": "돌로 만든 해치. 받침돌 위에 앉아 고개를 돌리고 있다"
+   }
+  ],
+  "sources": [
+   {
+    "label": "조선왕조실록사전 · 광화문",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EA%B4%91%ED%99%94%EB%AC%B8%28%E5%85%89%E5%8C%96%E9%96%80%29"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 광화문",
+    "url": "https://encykorea.aks.ac.kr/Article/E0002439"
+   },
+   {
+    "label": "국가기록원 · 광화문",
+    "url": "https://theme.archives.go.kr/next/koreaOfRecord/Gwanghwamun.do"
+   },
+   {
+    "label": "궁능유적본부 · 경복궁 이야기, 광화문",
+    "url": "https://royal.khs.go.kr/ROYAL/contents/R101020000.do?schBdcode=gbg&pageType=story&bdProgramCode=storyCtg3"
+   },
+   {
+    "label": "고종실록 · 28년 8월 9일, 오지 못하는 사람은 자손이 대신 받게 하다",
+    "url": "https://sillok.history.go.kr/id/kza_12808009_002"
+   },
+   {
+    "label": "고종실록 · 28년 8월 11일, 광화문에 나와 양주 노인들에게 쌀을 주다",
+    "url": "https://sillok.history.go.kr/id/kza_12808011_001"
+   },
+   {
+    "label": "고종실록 · 4년 11월 14일, 문관은 동쪽 문, 무관은 서쪽 문으로 다니게 하다",
+    "url": "https://sillok.history.go.kr/id/kza_10411014_002"
+   },
+   {
+    "label": "고종실록 · 7년 10월 7일, 해치 안쪽에서는 말을 탈 수 없다",
+    "url": "https://sillok.history.go.kr/id/kza_10710007_002"
+   },
+   {
+    "label": "조선왕조실록사전 · 하마비(1413년, 말에서 내리게 한 표지)",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%ED%95%98%EB%A7%88%EB%B9%84%28%E4%B8%8B%E9%A6%AC%E7%A2%91%29"
+   },
+   {
+    "label": "태종실록 · 13년 원문(궁궐 문 앞에서 말에서 내리게 하다)",
+    "url": "https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EC%99%95%EC%A1%B0%EC%8B%A4%EB%A1%9D/%ED%83%9C%EC%A2%85%EA%B3%B5%EC%A0%95%EB%8C%80%EC%99%95%EC%8B%A4%EB%A1%9D/13%EB%85%84"
+   },
+   {
+    "label": "세종실록 · 15년 4월 23일, 왕과 왕비가 온천에서 돌아오다",
+    "url": "https://sillok.history.go.kr/id/kda_11504023_001"
+   }
+  ]
+ },
+ "gyeonghoeru": {
+  "summary": "왕이 외국 사신을 대접하고 신하들과 잔치를 열던 연못 위의 누각이에요.",
+  "paragraphs": [
+   "1477년, 제주 사람들이 탄 배가 폭풍을 만났어요. 살아남은 세 사람은 지금의 오키나와에 있던 나라, 유구의 섬에 닿았습니다. 섬사람들은 밥을 나누어 주며 이들을 보살폈어요.",
+   "2년 뒤 세 사람이 조선으로 돌아오자, 성종은 경회루에서 유구 왕의 사신에게 잔치를 열고 고마움을 전했습니다. “표류한 사람들을 돌려보내 주어 매우 고맙소.”"
+  ],
+  "looks": [
+   {
+    "title": "용이 있던 돌기둥",
+    "text": "옛 돌기둥에는 용이 새겨져 있었어요. 한 외국 사신은 조선에서 본 세 가지 장관 가운데 첫째로 꼽았습니다. 지금 기둥 48개는 1867년에 무늬 없이 다시 세운 거예요.",
+    "alt": "경회루 아래에 줄지어 선, 무늬 없는 돌기둥"
+   },
+   {
+    "title": "왕의 다리",
+    "text": "누각으로 건너가는 돌다리 세 개 가운데 가장 남쪽 다리가 더 넓어요. 왕이 다니는 길을 두었기 때문입니다.",
+    "alt": "경회루로 건너가는 돌다리, 바닥 가운데에 왕의 길이 있다"
+   }
+  ],
+  "sources": [
+   {
+    "label": "조선왕조실록사전 · 경회루",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EA%B2%BD%ED%9A%8C%EB%A3%A8%28%E6%85%B6%E6%9C%83%E6%A8%93%29"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 경복궁 경회루",
+    "url": "https://encykorea.aks.ac.kr/Article/E0002438"
+   },
+   {
+    "label": "태종실록 · 12년 5월 16일, 새 누각의 이름을 경회루라고 명하다",
+    "url": "https://sillok.history.go.kr/id/kca_11205016_001"
+   },
+   {
+    "label": "성종실록 · 6년 5월 12일, 경회루 수리",
+    "url": "https://sillok.history.go.kr/id/kia_10605012_003"
+   },
+   {
+    "label": "서울시 · 경회루 내부 개방",
+    "url": "https://mediahub.seoul.go.kr/archives/1221961"
+   },
+   {
+    "label": "성종실록 · 10년 원문(표류한 세 사람, 경회루에서 유구 왕의 사신에게 잔치를 열다)",
+    "url": "https://zh.wikisource.org/wiki/%E6%9C%9D%E9%AE%AE%E7%8E%8B%E6%9C%9D%E5%AF%A6%E9%8C%84/%E6%88%90%E5%AE%97%E5%AF%A6%E9%8C%84/%E5%8D%81%E5%B9%B4"
+   },
+   {
+    "label": "서거정 필원잡기 · 원문(사신이 꼽은 세 가지 장관)",
+    "url": "https://zh.wikisource.org/wiki/%E7%AD%86%E8%8B%91%E9%9B%9C%E8%A8%98"
+   }
+  ]
+ },
+ "heungnyemun": {
+  "summary": "광화문을 지나 만나는 두 번째 문이에요. 처음에는 이 문이 경복궁의 정문이었습니다.",
+  "paragraphs": [
+   "광화문은 몇 해 뒤에 세워졌어요. 이 문이 아직 정문이던 때, 경복궁의 이름을 지은 신하 정도전은 왕에게 당부했습니다. “문을 열어 사방의 어진 사람을 오게 하십시오.”",
+   "궁궐의 문은 나쁜 것을 막으려고 닫기도 하지만, 좋은 사람을 맞으려고 여는 것이기도 했습니다."
+  ],
+  "looks": [
+   {
+    "title": "물길을 지키는 동물",
+    "text": "문을 지나면 나오는 돌다리 양옆에 상상의 동물 네 마리가 있어요. 궁궐에 나쁜 기운이 들어오지 못하게 막는다고 여겨졌습니다. 네 마리를 모두 찾아보세요.",
+    "alt": "물가 돌 위에 엎드려 아래를 내려다보는 돌 동물"
+   }
+  ],
+  "sources": [
+   {
+    "label": "조선왕조실록사전 · 흥례문",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%ED%9D%A5%EB%A1%80%EB%AC%B8%28%E8%88%88%E7%A6%AE%E9%96%80%29"
+   },
+   {
+    "label": "조선왕조실록사전 · 영제교",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%98%81%EC%A0%9C%EA%B5%90%28%E6%B0%B8%E6%BF%9F%E6%A9%8B%29"
+   },
+   {
+    "label": "서울신문 · 흥례문 복원 (2001)",
+    "url": "https://www.seoul.co.kr/news/2001/10/26/20011026015001"
+   },
+   {
+    "label": "궁능유적본부 · 경복궁 이야기, 흥례문",
+    "url": "https://royal.khs.go.kr/ROYAL/contents/R101020000.do?schBdcode=gbg&pageType=story&bdProgramCode=storyCtg3"
+   },
+   {
+    "label": "태조실록 · 4년 9월 29일, 새 궁궐이 완성되다",
+    "url": "https://sillok.history.go.kr/id/kaa_10409029_006"
+   },
+   {
+    "label": "태조실록 · 4년 10월 7일, 정도전이 궁궐과 문의 이름을 짓다",
+    "url": "https://sillok.history.go.kr/id/kaa_10410007_002"
+   },
+   {
+    "label": "세종실록 · 15년 4월 23일, 왕과 왕비가 온천에서 돌아오다",
+    "url": "https://sillok.history.go.kr/id/kda_11504023_001"
+   },
+   {
+    "label": "조선왕조실록사전 · 조참",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%A1%B0%EC%B0%B8%28%E6%9C%9D%E5%8F%83%29"
+   },
+   {
+    "label": "고궁문화 11호 · 경복궁 영제교 천록상 연구 (2018)",
+    "url": "https://scholar.kyobobook.co.kr/article/detail/4010026984747"
+   }
+  ]
+ },
+ "geunjeongmun": {
+  "summary": "경복궁의 중심인 근정전으로 들어가는 문이에요. 앞선 왕이 세상을 떠나면, 새 왕은 이 문에서 왕이 되는 것이 예법이었습니다.",
+  "paragraphs": [
+   "문 너머로 보이는 큰 건물이 근정전이에요. 왕의 자리가 있는 곳입니다. 하지만 왕이 되는 날, 새 왕은 그곳에 오르지 않았어요. 떠난 왕을 생각하면 차마 그 자리에 앉을 수 없다는 뜻이었습니다.",
+   "1452년, 아버지를 잃은 단종이 만 열 살에 이곳에서 왕이 되었어요. 악대는 연주하지 않았고, 신하들은 얼굴을 가리고 울었습니다."
+  ],
+  "looks": [
+   {
+    "title": "왕이 내다본 마당",
+    "text": "뒤를 돌아보세요. 신하들이 인사하러 모이는 날이면, 왕은 이 문에 나와 앉아 마당을 마주 보았습니다. 한글을 만든 세종은 건물 안에서는 왕의 얼굴이 보이지 않는다고 했어요. 문까지 나온 까닭 가운데 하나예요.",
+    "alt": "근정문 앞 마당에서 남쪽으로 바라본 흥례문"
+   },
+   {
+    "title": "왕의 계단",
+    "text": "비스듬한 돌은 왕의 가마가 지나는 자리예요. 궁궐 안에서 왕은 금빛 용머리를 단 붉은 가마를 탔습니다. 돌에 새긴 새는 나라가 잘 다스려지면 나타난다고 믿은 봉황이에요.",
+    "alt": "근정문 가운데 계단에 비스듬히 놓인, 봉황을 새긴 돌"
+   }
+  ],
+  "sources": [
+   {
+    "label": "조선왕조실록사전 · 근정문(신하와 왕세자가 들어간 문, 봉황을 새긴 돌)",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EA%B7%BC%EC%A0%95%EB%AC%B8%28%E5%8B%A4%E6%94%BF%E9%96%80%29"
+   },
+   {
+    "label": "조선왕조실록사전 · 조참",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%A1%B0%EC%B0%B8%28%E6%9C%9D%E5%8F%83%29"
+   },
+   {
+    "label": "세종실록 · 23년 1월 11일, 조회를 받다",
+    "url": "https://sillok.history.go.kr/id/kda_12301011_001"
+   },
+   {
+    "label": "단종실록 · 즉위년 5월 18일, 근정문에서 즉위하다",
+    "url": "https://sillok.history.go.kr/id/kfa_10005018_004"
+   },
+   {
+    "label": "단종실록 · 즉위년 5월 18일 원문(악대는 연주하지 않고 신하와 군사가 모두 울다)",
+    "url": "https://ko.wikisource.org/wiki/%EB%8B%A8%EC%A2%85%EB%8C%80%EC%99%95%EC%8B%A4%EB%A1%9D/%EC%A6%89%EC%9C%84%EB%85%84"
+   },
+   {
+    "label": "조선왕조실록사전 · 사위(돌아가신 왕의 뒤를 이을 때 문에서 즉위한 까닭)",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%82%AC%EC%9C%84%28%E5%97%A3%E4%BD%8D%29"
+   },
+   {
+    "label": "세종실록 · 오례(신하와 왕세자가 들어가는 문)",
+    "url": "https://zh.wikisource.org/wiki/%E6%9C%9D%E9%AE%AE%E7%8E%8B%E6%9C%9D%E5%AF%A6%E9%8C%84/%E4%B8%96%E5%AE%97%E5%AF%A6%E9%8C%84/%E4%BA%94%E7%A6%AE"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 계단(가마가 지나는 자리를 표시한 돌)",
+    "url": "https://encykorea.aks.ac.kr/Article/E0003067"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 봉황",
+    "url": "https://encykorea.aks.ac.kr/Article/E0024064"
+   },
+   {
+    "label": "세종실록 · 21년 원문(신하들이 왕의 얼굴을 볼 수 있게 문으로 나오려 하다)",
+    "url": "https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EC%99%95%EC%A1%B0%EC%8B%A4%EB%A1%9D/%EC%84%B8%EC%A2%85%EC%9E%A5%ED%97%8C%EB%8C%80%EC%99%95%EC%8B%A4%EB%A1%9D/21%EB%85%84"
+   },
+   {
+    "label": "조선왕조실록사전 · 여(궁궐 안에서 타던 왕의 가마)",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%97%AC%28%E8%BC%BF%29"
+   }
+  ]
+ },
+ "sajeongjeon": {
+  "summary": "왕이 평소에 일하던 곳이에요. 이곳에서 신하들을 만나 나랏일을 의논했습니다.",
+  "paragraphs": [
+   "세종은 아침마다 신하들을 만났어요. 하지만 나이 든 신하들은 닷새에 한 번만 나오게 했습니다. 새벽부터 나오면 병이 날까 걱정했기 때문이에요.",
+   "먼 고을로 떠나는 관리에게는 직접 당부했습니다. “부지런히 보살펴, 백성이 굶주리지 않게 하라.”"
+  ],
+  "looks": [
+   {
+    "title": "생각하라는 이름",
+    "text": "문 위 이름판에서 맨 오른쪽 글자 ‘思’를 찾아보세요. ‘생각하다’라는 뜻이에요. 깊이 생각하며 나라를 다스리라고 지은 이름입니다.",
+    "alt": "지붕 아래 걸린 사정전 이름판과 열린 문"
+   },
+   {
+    "title": "백성을 위한 해시계",
+    "text": "계단 옆에 솥처럼 오목한 해시계가 있어요. 1434년, 세종은 이런 해시계를 길가에 놓게 했습니다. 글을 모르는 백성도 볼 수 있게 그림을 그려 넣었어요. 지금 것은 복제품입니다.",
+    "alt": "솥처럼 오목한 해시계를 가까이에서 본 모습"
+   }
+  ],
+  "sources": [
+   {
+    "label": "조선왕조실록사전 · 사정전",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%82%AC%EC%A0%95%EC%A0%84%28%E6%80%9D%E6%94%BF%E6%AE%BF%29"
+   },
+   {
+    "label": "조선왕조실록사전 · 상참",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%83%81%EC%B0%B8%28%E5%B8%B8%E5%8F%83%29"
+   },
+   {
+    "label": "한국민족문화대백과사전 · 경복궁 사정전",
+    "url": "https://encykorea.aks.ac.kr/Article/E0002445"
+   },
+   {
+    "label": "태조실록 · 4년 10월 7일, 정도전이 이름의 뜻을 글로 올리다",
+    "url": "https://sillok.history.go.kr/id/kaa_10410007_002"
+   },
+   {
+    "label": "세종실록 · 11년 원문(좁아서 넓히다, 아침 인사와 보고를 정하다, 나이 든 신하는 닷새에 한 번)",
+    "url": "https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EC%99%95%EC%A1%B0%EC%8B%A4%EB%A1%9D/%EC%84%B8%EC%A2%85%EC%9E%A5%ED%97%8C%EB%8C%80%EC%99%95%EC%8B%A4%EB%A1%9D/11%EB%85%84"
+   },
+   {
+    "label": "세종실록 · 13년 1월 원문(떠나는 관리에게 당부하다)",
+    "url": "https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EC%99%95%EC%A1%B0%EC%8B%A4%EB%A1%9D/%EC%84%B8%EC%A2%85%EC%9E%A5%ED%97%8C%EB%8C%80%EC%99%95%EC%8B%A4%EB%A1%9D/13%EB%85%84"
+   },
+   {
+    "label": "명종실록 · 8년 9월 14일 원문(사정전이 불타다)",
+    "url": "https://zh.wikisource.org/wiki/%E6%9C%9D%E9%AE%AE%E7%8E%8B%E6%9C%9D%E5%AF%A6%E9%8C%84/%E6%98%8E%E5%AE%97%E5%AF%A6%E9%8C%84/%E5%85%AB%E5%B9%B4"
+   },
+   {
+    "label": "조선왕조실록사전 · 사관(왕의 말과 행동을 기록하던 관리)",
+    "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%82%AC%EA%B4%80%28%E5%8F%B2%E5%AE%98%29"
+   },
+   {
+    "label": "세종실록 · 16년 원문(길가에 해시계를 놓다)",
+    "url": "https://ko.wikisource.org/wiki/%EC%A1%B0%EC%84%A0%EC%99%95%EC%A1%B0%EC%8B%A4%EB%A1%9D/%EC%84%B8%EC%A2%85%EC%9E%A5%ED%97%8C%EB%8C%80%EC%99%95%EC%8B%A4%EB%A1%9D/16%EB%85%84"
+   }
+  ]
+ }
+}
